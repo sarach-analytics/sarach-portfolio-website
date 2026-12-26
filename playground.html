@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));</script>
+  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"light");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playground: things to try, by Sarach Sriklab</title>
   <meta name="title-en" content="Playground: things to try, by Sarach Sriklab">
@@ -27,25 +27,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/nb/nb.css">
+  <link rel="stylesheet" href="assets/nb/ux100.css">
+  <link rel="stylesheet" href="assets/nb/v7.css">
 </head>
-<body>
+<body data-page-lens="learner">
 <div id="nb-header" data-page="play"></div>
 
 <main id="main">
   <section class="page-head">
     <div class="wrap">
       <h1><span class="en">Things to try, not things to read.</span><span class="th">ของให้ลองเล่น ไม่ใช่ของให้อ่าน</span></h1>
-      <p class="lead"><span class="en">Four small tools built on the same hotel data as the story on the homepage. Each one hides a North Star.</span><span class="th">เครื่องมือเล็ก ๆ 4 ชิ้น ใช้ข้อมูลโรงแรมชุดเดียวกับ data story ในหน้าแรก แต่ละชิ้นมี North Star ซ่อนอยู่</span></p>
+      <p class="lead"><span class="en">Live SQL Bug-Fix Sandbox plus 4 interactive North Star tools built on the same Seaside Boutique Hotel dataset as the homepage story.</span><span class="th">ฝึกจับผิด 3 กับดัก SQL สดๆ พร้อม 4 เกมเก็บดาว North Star บนข้อมูลโรงแรมชุดเดียวกับ data story ในหน้าแรก</span></p>
       <nav class="toy-nav" aria-label="Playground">
+        <a class="pill-btn" href="#sql-sandbox"><i data-i="database"></i><span class="en">SQL Bug Sandbox</span><span class="th">ลองจับผิด SQL</span></a>
         <a class="pill-btn" href="#echo"><i data-i="message"></i><span class="en">Ask Echo</span><span class="th">ถาม Echo</span></a>
         <a class="pill-btn" href="#spot"><i data-i="eye"></i><span class="en">Spot the misleading chart</span><span class="th">จับผิดกราฟ</span></a>
         <a class="pill-btn" href="#metric"><i data-i="target"></i><span class="en">Pick the metric</span><span class="th">เลือก metric</span></a>
         <a class="pill-btn" href="#health"><i data-i="activity"></i><span class="en">Data health check</span><span class="th">ตรวจสุขภาพข้อมูล</span></a>
+        <a class="pill-btn" href="volve-analytics.html" style="border-color:var(--ux-accent)"><i data-i="database"></i><span class="en">Oil &amp; Gas Volve Lab ↗</span><span class="th">แล็บ Oil &amp; Gas Volve ↗</span></a>
       </nav>
+      <div class="ux-constellation" id="ux-constellation" aria-live="polite"></div>
     </div>
   </section>
 
   <div class="wrap">
+
+    <!-- ===== Live SQL Bug-Fix Sandbox (Hotel & E-Commerce) ===== -->
+    <section class="toy" id="sql-sandbox">
+      <div class="toy-head">
+        <div>
+          <h2><span class="en">Debug 3 real SQL interview traps</span><span class="th">ลองจับผิด 3 กับดัก SQL ที่ออกสอบสัมภาษณ์จริง</span></h2>
+          <p><span class="en">Spot why each realistic hotel/e-commerce query returns wrong business numbers, then toggle the production fix.</span><span class="th">ลองดูว่าคิวรีข้อมูลโรงแรมและอีคอมเมิร์ซด้านล่างพลาดตรงไหน แล้วกดเทียบกับวิธีแก้แบบที่ใช้จริงในงาน</span></p>
+        </div>
+      </div>
+      <div class="panel" style="padding:20px" data-mount-sql-sandbox></div>
+    </section>
 
     <!-- ===== Echo ===== -->
     <section class="toy" id="echo">
@@ -115,6 +131,8 @@
 <div id="nb-footer"></div>
 <script src="assets/nb/data.js"></script>
 <script src="assets/nb/nb.js"></script>
+<script src="assets/nb/ux100.js"></script>
+<script src="assets/nb/v7.js"></script>
 <script src="assets/nb/play.js"></script>
 </body>
 </html>

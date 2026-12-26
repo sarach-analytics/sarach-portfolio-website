@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));</script>
+  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"light");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sarach Sriklab, analytics engineer</title>
   <meta name="title-en" content="Sarach Sriklab, analytics engineer">
   <meta name="title-th" content="สารัช ศรีกลับ analytics engineer">
-  <meta name="description" content="Sarach Sriklab, analytics engineer with 5 years in data. I build the dbt models and reporting a whole company works from: Juzmatch, Minor Hotels (500+ hotels), Predictive, DHL Supply Chain.">
+  <meta name="description" content="Sarach Sriklab, analytics engineer with 5 years in data. I build the dbt models and reporting a whole company works from: Juzmatch, Minor Hotels (530+ hotels), Predictive, DHL Supply Chain.">
   <meta property="og:title" content="Sarach Sriklab, analytics engineer">
   <meta property="og:description" content="I build the data models a whole company reports from. 5 years in data: Juzmatch, Minor Hotels, Predictive, DHL Supply Chain.">
   <meta property="og:type" content="website">
@@ -27,6 +27,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/nb/nb.css">
+  <link rel="stylesheet" href="assets/nb/ux100.css">
+  <link rel="stylesheet" href="assets/nb/v7.css">
 </head>
 <body class="home">
 <canvas id="field" class="data-field" aria-hidden="true"></canvas>
@@ -35,26 +37,193 @@
 
 <main id="main">
 
-  <!-- ===== Hero: who I am and the work behind it ===== -->
+  <!-- ===== Hero: True 100% Audience-Adaptive (Hiring / SME / Learner) ===== -->
   <section class="hero hero-hm">
     <div class="hero-stage" id="hero-stage"><div class="stage-labels" id="hero-labels"></div></div>
-    <div class="wrap wide hero-grid">
-      <div class="hero-copy hero-in">
-        <p class="kicker"><span class="en">Sarach Sriklab, analytics engineer, 5 years in data</span><span class="th">สารัช ศรีกลับ analytics engineer ทำงานด้านข้อมูลมา 5 ปี</span></p>
-        <h1><span class="en">I build the data models a whole company reports from.</span><span class="th">ผมสร้าง data model ที่ทั้งบริษัทใช้ทำรายงาน</span></h1>
-        <p class="lead"><span class="en">From messy sources to a number everyone trusts. I agree the metrics with the business, build and test the data models behind them, and deliver reporting people act on. Five years across logistics, digital, hospitality and tech.</span><span class="th">จากข้อมูลที่กระจัดกระจาย สู่ตัวเลขที่ทุกคนเชื่อได้ ผมกำหนด metric ร่วมกับฝั่งธุรกิจ สร้างและเทสต์ data model เบื้องหลัง แล้วส่งมอบรายงานที่คนนำไปใช้ตัดสินใจจริง ประสบการณ์ 5 ปีในงาน<span style="white-space:nowrap">โลจิสติกส์</span> ดิจิทัล โรงแรม และเทค</span></p>
-        <ul class="stack" aria-label="Tools I use"><li>SQL</li><li>dbt</li><li>Redshift</li><li>Airflow</li><li>GCP and AWS</li><li>Power BI</li><li>Python</li></ul>
-        <div class="btn-row">
-          <a class="btn" href="projects.html"><span class="en">See the work</span><span class="th">ดูผลงาน</span></a>
-          <a class="btn ghost" href="images/sarach-sriklab-resume.pdf"><i data-i="file"></i><span class="en">Download CV</span><span class="th">ดาวน์โหลด CV</span></a>
+    <div class="wrap wide">
+
+      <!-- Calm 3-Audience Switcher (Option A: clear prompt + instant 1-click audience mode) -->
+      <div class="ux-audience-bar" aria-label="Visitor role selector">
+        <div class="ux-audience-left">
+          <span class="ux-audience-label"><span class="en">What brings you here?</span><span class="th">คุณเข้ามาดูเรื่องอะไร?</span></span>
+          <div class="ux-audience-pills" role="group" aria-label="Audience mode">
+            <button type="button" class="ux-audience-pill" data-lens="hiring" aria-pressed="true">
+              <span class="ux-pill-title"><span class="en">Portfolio &amp; Career</span><span class="th">โปรไฟล์และผลงาน</span></span>
+              <span class="ux-pill-sub"><span class="en">CV · 5 yrs · Volve Lab</span><span class="th">CV · ประสบการณ์ 5 ปี</span></span>
+            </button>
+            <button type="button" class="ux-audience-pill" data-lens="client" aria-pressed="false">
+              <span class="ux-pill-title"><span class="en">For Businesses (SME)</span><span class="th">ทำระบบให้ธุรกิจ</span></span>
+              <span class="ux-pill-sub"><span class="en">Dashboards · AI · THB</span><span class="th">แดชบอร์ด · AI · ราคาบาท</span></span>
+            </button>
+            <button type="button" class="ux-audience-pill" data-lens="learner" aria-pressed="false">
+              <span class="ux-pill-title"><span class="en">Free Learning</span><span class="th">เรียน Data ฟรี</span></span>
+              <span class="ux-pill-sub"><span class="en">SQL · 4 Games · Free</span><span class="th">SQL · 4 เกม · ไม่ต้องลงแอป</span></span>
+            </button>
+          </div>
+        </div>
+        <span class="ux-audience-meta">
+          <span class="v8-avail-pill" data-only-lens="hiring"><span class="v8-avail-dot" aria-hidden="true"></span><span class="en">Open to Senior DA / Analytics Eng · Bangkok Hybrid</span><span class="th">เปิดรับงาน Senior DA / Analytics Eng · กรุงเทพฯ ไฮบริด</span></span>
+          <span class="small muted" data-only-lens="client" hidden style="font-family:var(--f-ui);font-size:.8rem"><span class="en">Bangkok, Thailand · Online / On-site</span><span class="th">กรุงเทพฯ · ออนไลน์ / เข้าพบหน้างาน</span></span>
+          <span class="small muted" data-only-lens="learner" hidden style="font-family:var(--f-ui);font-size:.8rem"><span class="en">NorthBear · 100% Free Interactive Learning</span><span class="th">NorthBear · เรียนฟรีออนไลน์ ไม่ต้องลงโปรแกรม</span></span>
+        </span>
+      </div>
+
+      <!-- ===== MODE 1: HIRING MANAGER & HR RECRUITER (Default) ===== -->
+      <div class="hero-grid" data-only-lens="hiring">
+        <div class="hero-copy hero-in">
+          <div>
+            <div class="v7-identity">
+              <img class="v7-avatar" src="images/work/sarach.jpg" alt="Sarach Sriklab portrait" width="52" height="52">
+              <div class="v7-id-meta">
+                <div class="v7-id-name">Sarach Sriklab (Aou) <span class="v7-verified">✓ M.Eng. &amp; B.Eng. SIIT</span></div>
+                <div class="v7-id-sub"><span class="en">Data Analyst &amp; Analytics Engineer · 5 yrs experience</span><span class="th">Data Analyst &amp; Analytics Engineer · ประสบการณ์ 5 ปี</span></div>
+              </div>
+            </div>
+            <h1><span class="en">I build the data models a whole company reports from.</span><span class="th">ผมสร้างระบบข้อมูลที่ทั้งองค์กรใช้ตัดสินใจร่วมกัน</span></h1>
+            <p class="lead"><span class="en">I align business KPIs across departments, build tested cloud data warehouses &amp; data marts, and deliver fast BI reporting teams trust — across 530+ hotels, proptech, retail, and logistics.</span><span class="th">ผมเชื่อมตัวเลขข้ามแผนกให้ตรงกัน ออกแบบคลังข้อมูลที่ตรวจสอบได้ และส่งมอบรายงาน BI ที่ผู้บริหารใช้ตัดสินใจได้จริง จากประสบการณ์โรงแรม 530+ แห่ง อสังหาฯ ค้าปลีก และโลจิสติกส์</span></p>
+
+            <ul class="stack ux-stack-filter" aria-label="Filter experience by tool">
+              <li><button type="button" class="ux-stack-chip" data-stack="bigquery" aria-pressed="false">Google BigQuery (2+ yrs)</button></li>
+              <li><button type="button" class="ux-stack-chip" data-stack="sql" aria-pressed="false">SQL / PostgreSQL</button></li>
+              <li><button type="button" class="ux-stack-chip" data-stack="powerbi" aria-pressed="false">Power BI / DAX</button></li>
+              <li><button type="button" class="ux-stack-chip" data-stack="dbt" aria-pressed="false">dbt / Dataform</button></li>
+              <li><button type="button" class="ux-stack-chip" data-stack="aws" aria-pressed="false">AWS &amp; GCP</button></li>
+              <li><button type="button" class="ux-stack-chip" data-stack="python" aria-pressed="false">Python</button></li>
+            </ul>
+
+            <div class="btn-row">
+              <a class="btn" href="images/sarach-sriklab-resume.pdf" target="_blank" rel="noopener"><i data-i="file"></i><span class="en">Download CV (PDF)</span><span class="th">ดาวน์โหลด CV (PDF)</span></a>
+              <button class="btn ghost" type="button" data-open-brief><i data-i="briefcase"></i><span class="en">30s Recruiter Brief</span><span class="th">สรุป 30 วิสำหรับ HR</span></button>
+            </div>
+          </div>
+
+          <div class="v8-direct-strip">
+            <button type="button" data-copy-text="sarach.srik@gmail.com"><i data-i="mail"></i>sarach.srik@gmail.com <span class="small muted">(<span class="en">Copy</span><span class="th">คัดลอก</span>)</span></button>
+            <a href="https://www.linkedin.com/in/sarach-sriklab-b1669715a/" target="_blank" rel="noopener"><i data-i="linkedin"></i>LinkedIn ↗</a>
+            <a href="https://github.com/sarach-analytics" target="_blank" rel="noopener"><i data-i="github"></i>GitHub ↗</a>
+          </div>
+        </div>
+
+        <ol class="ledger hero-in" aria-label="Work history and key achievements">
+          <li class="ux-ledger-head"><span><span class="en">Verified Career Ledger</span><span class="th">ประวัติงานและผลงานเด่น</span></span><span><span class="en">Click tools to filter</span><span class="th">คลิกเครื่องมือเพื่อกรอง</span></span></li>
+          <li data-tags="sql,dbt,powerbi,aws,python"><span class="co">Juzmatch <small><span class="en">Data Analytics Specialist · Jul 2026 – Present</span><span class="th">Data Analytics Specialist · ก.ค. 2026 – ปัจจุบัน</span></small></span><b><span class="en">Centralized Star Schema data marts &amp; Single Source of Truth KPIs</span><span class="th">วางโมเดลข้อมูลกลางและ KPI Data Dictionary ทั้งบริษัท</span></b><span class="ux-ach-pill"><span class="en"><em>Key Achievement:</em> Unified <em>5 business units</em> (Sales, Marketing, Finance, CRM, Ops) onto <em>1 dbt/Redshift Star Schema</em> &amp; KPI dictionary.</span><span class="th"><em>ผลงานเด่น:</em> รวมข้อมูล <em>5 แผนกหลัก</em> เข้าสู่ <em>1 โมเดลกลาง dbt/Redshift</em> และ KPI Data Dictionary ลดสูตรซ้ำซ้อนใน Power BI</span></span></li>
+          <li data-tags="bigquery,sql,powerbi,dbt,aws"><span class="co">Minor Hotels <small><span class="en">BI Specialist · Feb 2024 – Jun 2026</span><span class="th">BI Specialist · ก.พ. 2024 – มิ.ย. 2026</span></small></span><b><span class="en">Google BigQuery Dataform ETL &amp; One Minor view of 530+ hotels</span><span class="th">สร้าง Dataform ETL บน BigQuery และรวมรายงานโรงแรม 530+ แห่ง</span></b><span class="ux-ach-pill"><span class="en"><em>Key Achievement:</em> Cut dashboard load time by <em>30%</em>, led Power BI Centralization &amp; AWS→GCP migration.</span><span class="th"><em>ผลงานเด่น:</em> เร่งโหลดแดชบอร์ดเร็วขึ้น <em>30%</em> นำ Power BI Centralization และย้าย AWS→GCP</span></span></li>
+          <li data-tags="sql,python"><span class="co">Predictive <small><span class="en">Data Analyst · Jul 2022 – Aug 2023</span><span class="th">Data Analyst · ก.ค. 2022 – ส.ค. 2023</span></small></span><b><span class="en">Source accuracy assessment &amp; backend reconciliation for retail/e-commerce</span><span class="th">ตรวจสอบความถูกต้องแหล่งข้อมูลและกระทบยอดหลังบ้านลูกค้า retail/e-commerce</span></b><span class="ux-ach-pill"><span class="en"><em>Key Achievement:</em> Raised GA4 tracking accuracy from <em>80% to 100%</em> via Measurement Protocol.</span><span class="th"><em>ผลงานเด่น:</em> ยกระดับความถูกต้องข้อมูล GA4 จาก <em>80% เป็น 100%</em></span></span></li>
+          <li data-tags="sql,powerbi"><span class="co">DHL Supply Chain <small><span class="en">Data Analyst · Oct 2021 – Jun 2022</span><span class="th">Data Analyst · ต.ค. 2021 – มิ.ย. 2022</span></small></span><b><span class="en">Operational reporting &amp; Power BI dashboards for audit &amp; carriers</span><span class="th">ระบบรายงานปฏิบัติการและ Power BI ให้ทีม audit และผู้จัดการขนส่ง</span></b><span class="ux-ach-pill"><span class="en"><em>Key Achievement:</em> Improved raw operational data accuracy from <em>60% to 90%</em>.</span><span class="th"><em>ผลงานเด่น:</em> ยกระดับความถูกต้องข้อมูลดิบจาก <em>60% เป็น 90%</em></span></span></li>
+        </ol>
+      </div>
+
+      <!-- ===== MODE 2: BUSINESS / SME CLIENT (100% Jargon-Free Plain Business Mode) ===== -->
+      <div class="v8-mode-hero" data-only-lens="client" hidden>
+        <div class="v8-mode-hero-main">
+          <div class="v7-identity" style="margin-bottom:0">
+            <img class="v7-avatar" src="images/work/sarach.jpg" alt="Sarach Sriklab portrait" width="52" height="52">
+            <div class="v7-id-meta">
+              <div class="v7-id-name"><span class="en">Sarach Sriklab (Aou)</span><span class="th">สารัช ศรีกลับ (อู๋)</span> <span class="v7-verified"><span class="en">Ex-Minor Hotels (530+ properties)</span><span class="th">ประสบการณ์วางระบบโรงแรม 530+ แห่ง</span></span></div>
+              <div class="v7-id-sub"><span class="en">Done-for-you dashboards, data cleanup &amp; AI business assistants for SMEs</span><span class="th">รับจัดระเบียบไฟล์ Excel ทำแดชบอร์ดดูง่าย และติดผู้ช่วย AI สรุปยอดให้เจ้าของธุรกิจ</span></div>
+            </div>
+          </div>
+          <h1 style="max-width:20ch"><span class="en">Turn messy spreadsheets into profit &amp; sales answers in 15 seconds.</span><span class="th">เปลี่ยนไฟล์ Excel กระจัดกระจาย ให้เป็นตัวเลขกำไร-ยอดขายที่เช็กได้ใน 15 วิ</span></h1>
+          <p class="lead" style="max-width:58ch"><span class="en">Stop wasting Monday mornings arguing over conflicting spreadsheets. I clean your existing files, build one clear dashboard for every branch, and set up an AI assistant that sends your morning recap automatically.</span><span class="th">เลิกเสียเวลาเช้าวันจันทร์มานั่งเถียงว่ายอดขายของฝ่ายขายกับบัญชีไม่ตรงกัน ผมช่วยจัดระเบียบไฟล์ที่มีอยู่แล้ว สร้างแดชบอร์ดเช็กกำไรรายสาขาบนมือถือ และติดผู้ช่วย AI สรุปตัวเลขสำคัญให้ทุกเช้า</span></p>
+          <div class="btn-row" style="margin-top:4px">
+            <a class="btn" href="services.html#estimator"><span class="en">Estimate scope &amp; price (15s)</span><span class="th">ประเมินขอบเขตและราคา (15 วิ)</span></a>
+            <a class="btn ghost" href="tel:+66625469797"><span class="en">Call +66-62546-9797</span><span class="th">โทรคุย 15 นาที · 062-546-9797</span></a>
+            <a class="btn ghost" href="#story"><span class="en">See 30-room hotel case</span><span class="th">ดูเคสโรงแรม 30 ห้อง</span></a>
+          </div>
+        </div>
+        <div class="v8-roadmap">
+          <div class="v8-roadmap-head"><span class="en">How We Work (1–3 Weeks Fixed Scope)</span><span class="th">3 ขั้นตอนทำงานจริง (จบใน 1–3 สัปดาห์)</span></div>
+          <div class="v8-roadmap-step"><span class="v8-roadmap-num">1</span><div><b><span class="en">Free 15-min diagnosis call</span><span class="th">คุยโจทย์ฟรี 15 นาที</span></b><small><span class="en">Tell me which numbers disagree today and get a clear fixed quote in THB.</span><span class="th">เล่าปัญหาไฟล์และตัวเลขที่อยากเห็น แล้วรับใบเสนอราคาคงที่ชัดเจนเป็นเงินบาท</span></small></div></div>
+          <div class="v8-roadmap-step"><span class="v8-roadmap-num">2</span><div><b><span class="en">Clean existing files &amp; align figures</span><span class="th">จัดระเบียบไฟล์เดิมให้ตรงกับบัญชี</span></b><small><span class="en">Keep Excel, Google Sheets, POS or accounting tools you already use.</span><span class="th">ไม่ต้องเปลี่ยนโปรแกรมใหม่ ใช้ไฟล์ Excel / Google Sheets หรือ POS เดิมได้เลย</span></small></div></div>
+          <div class="v8-roadmap-step"><span class="v8-roadmap-num">3</span><div><b><span class="en">Handover + team training</span><span class="th">ส่งมอบแดชบอร์ดมือถือ + สอนทีมใช้เอง</span></b><small><span class="en">Check branch profits on your phone every morning, with full file ownership.</span><span class="th">เช็กยอดขาย-กำไรรายสาขาบนมือถือได้ทันที พร้อมสอนทีมงานดูแลต่อได้เอง 100%</span></small></div></div>
         </div>
       </div>
-      <ol class="ledger hero-in" aria-label="Work history">
-        <li><span class="co">Juzmatch <small><span class="en">Data Analyst, analytics engineering scope, 2026 to now</span><span class="th">Data Analyst งานสาย analytics engineering 2026 ถึงปัจจุบัน</span></small></span><b><span class="en">A shared dbt project on Redshift that every team's KPIs come from</span><span class="th">dbt project กลางบน Redshift ที่ KPI ของทุกทีมมาจากที่นี่</span></b><span class="res"><span class="en">Data tests, a data dictionary, and reports written as code</span><span class="th">มี data test, data dictionary และรายงานที่เขียนเป็นโค้ด</span></span></li>
-        <li><span class="co">Minor Hotels <small>BI Analyst, 2024 <span class="en">to</span><span class="th">ถึง</span> 2026</small></span><b><span class="en">Europe, Australia and Thailand in one view of 500+ hotels</span><span class="th">ยุโรป ออสเตรเลีย และไทย รวมในรายงานเดียวของโรงแรม 500+ แห่ง</span></b><span class="res"><span class="en">Loads <em>30% faster</em> after SQL tuning; helped move the data lake from AWS to GCP</span><span class="th">โหลดเร็วขึ้น <em>30%</em> หลังปรับ SQL และช่วยย้าย data lake จาก AWS ไป GCP</span></span></li>
-        <li><span class="co">Predictive <small>Data Analyst, 2022 <span class="en">to</span><span class="th">ถึง</span> 2023</small></span><b><span class="en">Matched an e-commerce client's GA4 data to its backend</span><span class="th">จับคู่ข้อมูล GA4 ของลูกค้า e-commerce กับระบบหลังบ้าน</span></b><span class="res"><span class="en">GA4 data quality <em>80% to 100%</em></span><span class="th">คุณภาพข้อมูล GA4 <em>80% เป็น 100%</em></span></span></li>
-        <li><span class="co">DHL Supply Chain <small>Data Analyst, 2021 <span class="en">to</span><span class="th">ถึง</span> 2022</small></span><b><span class="en">Operational reporting and Power BI for the audit team</span><span class="th">ระบบรายงานงานปฏิบัติการ และ Power BI ให้ทีม audit</span></b><span class="res"><span class="en">Raw data accuracy <em>60% to 90%</em></span><span class="th">ความถูกต้องของข้อมูลดิบ <em>60% เป็น 90%</em></span></span></li>
-      </ol>
+
+      <!-- ===== MODE 3: FREE LEARNING / NORTHBEAR LEARNER (100% Beginner-Friendly) ===== -->
+      <div class="v8-mode-hero" data-only-lens="learner" hidden>
+        <div class="v8-mode-hero-main">
+          <div class="v7-identity" style="margin-bottom:0">
+            <img class="v7-avatar" src="images/work/sarach.jpg" alt="Sarach Sriklab portrait" width="52" height="52">
+            <div class="v7-id-meta">
+              <div class="v7-id-name"><span class="en">Sarach Sriklab · NorthBear</span><span class="th">สารัช ศรีกลับ · ผู้ก่อตั้ง NorthBear</span> <span class="v7-verified"><span class="en">Free SQL &amp; BI Learning</span><span class="th">เรียนฟรีจากเคสจริง</span></span></div>
+              <div class="v7-id-sub"><span class="en">Practical SQL, dashboards, and working alongside AI — no fluff</span><span class="th">ฝึก SQL, Dashboard และวิธีทำงานคู่กับ AI บนชุดข้อมูลโรงแรมจริง</span></div>
+            </div>
+          </div>
+          <h1 style="max-width:20ch"><span class="en">Learn SQL, BI, and working with AI on real business data — free.</span><span class="th">เริ่มเรียน SQL, BI และวิธีทำงานคู่กับ AI จากศูนย์จนใช้ทำงานจริง — ฟรี</span></h1>
+          <p class="lead" style="max-width:58ch"><span class="en">Skip dry theory. Debug real interview SQL traps right below, play 4 interactive BI games on a 30-room hotel dataset, and start our free SQL for BI course in 1 click.</span><span class="th">ไม่ต้องนั่งท่องทฤษฎีแห้งๆ ลองจับผิดกับดัก SQL ที่ออกสอบสัมภาษณ์จริงด้านล่าง เล่น 4 เกมฝึกคิดใน Playground หรือกดเริ่มบทที่ 1 คอร์ส SQL ฟรีได้ทันที</span></p>
+          <div class="btn-row" style="margin-top:4px">
+            <a class="btn" href="courses/course-sql-lesson.html"><i data-i="play"></i><span class="en">Start Free SQL Lesson 1</span><span class="th">เริ่มเรียน SQL บทที่ 1 ฟรี</span></a>
+            <a class="btn ghost" href="playground.html"><span class="en">Open 4-Game Playground</span><span class="th">เปิด Playground ลองเล่น 4 เกม</span></a>
+            <a class="btn ghost" href="courses.html"><span class="en">All NorthBear Courses</span><span class="th">ดูคอร์สทั้งหมด</span></a>
+          </div>
+        </div>
+        <div class="v8-roadmap">
+          <div class="v8-roadmap-head"><span class="en">Free 3-Step Path (Zero Setup Required)</span><span class="th">เส้นทางเรียนฟรี 3 ขั้น (ไม่ต้องลงโปรแกรม)</span></div>
+          <div class="v8-roadmap-step"><span class="v8-roadmap-num">1</span><div><b><span class="en">Start SQL Lesson 1 in your browser</span><span class="th">เริ่มบทที่ 1 SQL ในเบราว์เซอร์ได้เลย</span></b><small><span class="en">Write and run real SQL queries on Seaside Hotel data — no installs needed.</span><span class="th">ลองเขียนและรันคำสั่ง SQL จริงบนข้อมูลโรงแรม ไม่ต้องติดตั้งฐานข้อมูลเอง</span></small></div></div>
+          <div class="v8-roadmap-step"><span class="v8-roadmap-num">2</span><div><b><span class="en">Debug 3 real interview SQL traps below</span><span class="th">ฝึกจับผิด 3 กับดัก SQL ที่ออกสอบจริง</span></b><small><span class="en">Spot Fan-Out JOINs, wrong AVG %, and NULL traps before your next interview.</span><span class="th">เข้าใจจุดพลาดยอดฮิตเรื่อง JOIN เบิ้ล, เฉลี่ย % ผิด และค่า NULL ก่อนลงสนามจริง</span></small></div></div>
+          <div class="v8-roadmap-step"><span class="v8-roadmap-num">3</span><div><b><span class="en">Play 4 BI games &amp; collect North Stars</span><span class="th">เล่น 4 เกมใน Playground เก็บดาว North Star</span></b><small><span class="en">Practice picking metrics, spotting misleading charts, and querying Echo AI.</span><span class="th">ฝึกเลือก KPI จับผิดกราฟหลอกตา และลองถามผู้ช่วยข้อมูล AI Echo ด้วยตัวเอง</span></small></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MODE 1 (HIRING): 2 Flagship Live Proofs (Zero Repetition with Career Ledger) ===== -->
+  <section class="section" data-only-lens="hiring" style="padding-top:4px;padding-bottom:36px">
+    <div class="wrap wide">
+      <div class="v8-proof-grid">
+        <article class="v8-proof-card">
+          <div>
+            <div class="ux-badge-row">
+              <span class="ux-badge good"><span class="en">Open-Source Code · Verified CI</span><span class="th">โค้ดเปิดตรวจได้จริง · CI ผ่านครบ</span></span>
+              <span class="ux-badge">dbt · DuckDB · 139 Tests</span>
+            </div>
+            <h2 style="font-size:1.35rem"><span class="en">Production dbt Project &amp; Automated Data Tests</span><span class="th">โปรเจกต์ dbt จริงพร้อมเทสต์อัตโนมัติ 139 เคส</span></h2>
+            <p class="muted" style="margin-top:8px;font-size:.92rem"><span class="en">Inspect real SQL models, grain enforcement, night-audit reconciliation to the satang, and CI tests catching duplicate modified bookings — live on GitHub.</span><span class="th">เปิดตรวจโค้ด SQL จริง การคุมระดับข้อมูล (Grain) การกระทบยอดระดับสตางค์ และ GitHub Actions CI ที่จับบั๊กแถวซ้ำได้จริง</span></p>
+          </div>
+          <div class="btn-row" style="margin-top:4px">
+            <a class="btn small" href="https://github.com/sarach-analytics/seaside-hotel-dbt-sample" target="_blank" rel="noopener"><i data-i="github"></i><span class="en">Inspect GitHub Repo</span><span class="th">เปิดดูโค้ดบน GitHub</span></a>
+            <a class="btn small ghost" href="https://sarach-analytics.github.io/seaside-hotel-dbt-sample/" target="_blank" rel="noopener"><span class="en">Browse Model Docs ↗</span><span class="th">ดูเอกสารโมเดล ↗</span></a>
+          </div>
+        </article>
+
+        <article class="v8-proof-card">
+          <div>
+            <div class="ux-badge-row">
+              <span class="ux-badge gold"><span class="en">Interactive Domain Showcase</span><span class="th">แล็บอินเทอร์แอกทีฟสายพลังงาน</span></span>
+              <span class="ux-badge blue">BigQuery · Star Schema · Upstream E&amp;P</span>
+            </div>
+            <h2 style="font-size:1.35rem"><span class="en">Volve Field: Upstream Oil &amp; Gas Data Mart</span><span class="th">Volve Field: Data Mart หลุมผลิต Oil &amp; Gas</span></h2>
+            <p class="muted" style="margin-top:8px;font-size:.92rem"><span class="en">Explore multi-well decline curves &amp; water cut (63.1 MMSTB modeled on Equinor Volve), deferred-production sensitivity, clickable BigQuery SCD2 ERD, and shared Power BI / Spotfire Gold mart SQL.</span><span class="th">ลองกรองหลุมผลิต ดู Decline Curve &amp; Water Cut, จำลองการลด Deferred Production, คลิกตรวจ Star Schema SCD2 บน BigQuery และโค้ด Gold Mart ที่ใช้ร่วมกันทั้ง Power BI / Spotfire</span></p>
+          </div>
+          <div class="btn-row" style="margin-top:4px">
+            <a class="btn small" href="volve-analytics.html"><span class="en">Launch Volve Studio</span><span class="th">เปิดสตูดิโอ Volve</span> <i data-i="arrow-right"></i></a>
+            <a class="btn small ghost" href="volve-analytics.html#erd"><span class="en">BigQuery ERD &amp; SQL</span><span class="th">ดู BigQuery ERD &amp; SQL</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODE 2 (SME): Dedicated Before/After + Annual ROI Calculator (฿) ===== -->
+  <section class="section" data-only-lens="client" hidden style="padding-top:4px;padding-bottom:36px">
+    <div class="wrap wide">
+      <div data-mount-sme-roi></div>
+    </div>
+  </section>
+
+  <!-- ===== MODE 3 (LEARNER): Dedicated Hotel & E-Commerce SQL Bug Sandbox ===== -->
+  <section class="section" data-only-lens="learner" hidden style="padding-top:4px;padding-bottom:36px">
+    <div class="wrap wide">
+      <div class="volve-card">
+        <div class="volve-card-head">
+          <div>
+            <span class="ux-badge gold" style="margin-bottom:6px"><span class="en">Interactive Practice · Real Interview Traps</span><span class="th">ฝึกจับผิดสด · กับดัก SQL ที่ออกสอบจริง</span></span>
+            <h3><span class="en">Live SQL Bug-Fix Sandbox (Hotel &amp; E-Commerce Data)</span><span class="th">ลองจับผิดและแก้บั๊ก SQL (จากข้อมูลโรงแรมและอีคอมเมิร์ซ)</span></h3>
+          </div>
+        </div>
+        <div data-mount-sql-sandbox></div>
+      </div>
     </div>
   </section>
 
@@ -71,6 +240,15 @@
           </div>
         </div>
       </header>
+
+      <div class="ux-story-nav" aria-label="Story chapters">
+        <a class="ux-story-pill" href="#story">01 <span class="en">Metric</span><span class="th">เลือก Metric</span></a>
+        <a class="ux-story-pill" href="#story">02 <span class="en">Clean &amp; Test</span><span class="th">ล้างและเทสต์</span></a>
+        <a class="ux-story-pill" href="#story">03 <span class="en">Star Schema</span><span class="th">Star Schema</span></a>
+        <a class="ux-story-pill" href="#story">04 <span class="en">Dashboard</span><span class="th">แดชบอร์ด</span></a>
+        <a class="ux-story-pill" href="#echo-mini">05 <span class="en">Ask Echo</span><span class="th">ถาม Echo</span></a>
+        <a class="ux-story-pill" href="#decide">06 <span class="en">Decision Slider</span><span class="th">ลองตัดสินใจ</span></a>
+      </div>
 
       <div class="story">
         <div class="story-steps">
@@ -193,90 +371,33 @@ order by commission desc;</code></pre>
 
       <div class="whole-job">
         <h2><span class="en">A dashboard answers the first question. Echo answers the next five.</span><span class="th">dashboard ตอบคำถามแรก Echo ตอบอีก 5 ข้อถัดไป</span></h2>
-        <p class="lead"><span class="en">Echo is the AI data agent I built for my own brand. Every answer shows the SQL and the source rows behind it, so nothing has to be taken on trust.</span><span class="th">Echo คือผู้ช่วย AI ด้านข้อมูลที่ผมสร้างให้แบรนด์ตัวเอง ทุกคำตอบแสดง SQL และแถวข้อมูลต้นทาง จึงไม่ต้องเชื่อแบบลอย ๆ</span></p>
-        <div class="btn-row"><a class="btn ghost" href="playground.html#echo"><span class="en">Ask Echo about this hotel yourself</span><span class="th">ลองถาม Echo เรื่องโรงแรมนี้ด้วยตัวเอง</span></a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Selected work ===== -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2><span class="en">Selected work</span><span class="th">ผลงานที่เลือกมา</span></h2>
-        <p class="lead"><span class="en">Day-job work first, told with no company data. Then Echo, which I built for my own brand and you can try.</span><span class="th">งานประจำมาก่อน เล่าโดยไม่มีข้อมูลบริษัท ตามด้วย Echo ที่ผมสร้างให้แบรนด์ตัวเองและลองใช้ได้เลย</span></p>
-      </div>
-      <div class="rows">
-        <div class="row">
-          <div class="row-kind"><b><span class="en">Day-job work</span><span class="th">งานประจำ</span></b>Juzmatch, 2026</div>
-          <div>
-            <h3><span class="en">One set of numbers every team trusts</span><span class="th">ตัวเลขชุดเดียวที่ทุกทีมเชื่อ</span></h3>
-            <p><span class="en">Agreed each KPI with the team that owns it, moved report logic into one tested dbt project on Redshift, and rebuilt reports as code.</span><span class="th">ตกลงนิยาม KPI กับทีมเจ้าของ ย้าย logic ของรายงานเข้า dbt project เดียวบน Redshift ที่มี test และสร้างรายงานใหม่เป็นโค้ด</span></p>
-          </div>
-          <div class="row-links"><a class="text-link" href="projects.html#juzmatch"><span class="en">See the details</span><span class="th">ดูรายละเอียด</span></a></div>
-        </div>
-        <div class="row">
-          <div class="row-kind"><b><span class="en">Day-job work</span><span class="th">งานประจำ</span></b>Minor Hotels, 2024 to 2026</div>
-          <div>
-            <h3><span class="en">Three regions, one view of 500+ hotels</span><span class="th">3 ภูมิภาค มุมมองเดียวของโรงแรม 500+ แห่ง</span></h3>
-            <p><span class="en">Europe, Australia and Thailand in one performance view, with a watchlist for hotels that need attention. Load time cut by 30%.</span><span class="th">รวมยุโรป ออสเตรเลีย และไทยไว้ในมุมมองเดียว มี watchlist สำหรับโรงแรมที่ต้องดูแล และโหลดเร็วขึ้น 30%</span></p>
-          </div>
-          <div class="row-links"><a class="text-link" href="projects.html#minor"><span class="en">See the details</span><span class="th">ดูรายละเอียด</span></a></div>
-        </div>
-        <div class="row flag">
-          <div class="row-kind"><b><span class="en">NorthBear work</span><span class="th">งาน NorthBear</span></b><span class="en">Flagship</span><span class="th">ผลงานหลัก</span></div>
-          <div>
-            <h3><span class="en">Echo, an AI data agent for your spreadsheet</span><span class="th">Echo ผู้ช่วย AI สำหรับ spreadsheet ของคุณ</span></h3>
-            <p><span class="en">A morning recap with a written brief, plus a chat that answers the next five questions and shows the SQL and source rows behind every answer.</span><span class="th">สรุปผลเป็นข้อความทุกเช้า และแชตที่ตอบคำถามต่อได้อีก 5 ข้อ โดยแสดง SQL และแถวข้อมูลต้นทางของทุกคำตอบ</span></p>
-          </div>
-          <div class="row-links">
-            <a class="btn small" href="playground.html#echo"><span class="en">Ask Echo</span><span class="th">ลองถาม Echo</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="btn-row"><a class="btn ghost" href="projects.html"><span class="en">See all work</span><span class="th">ดูผลงานทั้งหมด</span></a></div>
-    </div>
-  </section>
-
-  <!-- ===== Writing ===== -->
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head"><h2><span class="en">Writing</span><span class="th">บทความ</span></h2></div>
-      <div class="rows">
-        <div class="row">
-          <div class="row-kind"><b>Data engineering</b>Nov 2025</div>
-          <div><h3>How I built a real-time stock data pipeline from scratch</h3><p><span class="en">Kafka, Airflow, dbt and Snowflake feeding a live dashboard, step by step.</span><span class="th">Kafka, Airflow, dbt และ Snowflake ส่งข้อมูลเข้า dashboard แบบเรียลไทม์ ทีละขั้น</span></p></div>
-          <div class="row-links"><a class="text-link" href="blog-stock-data-pipeline.html"><span class="en">Read</span><span class="th">อ่าน</span></a></div>
-        </div>
-        <div class="row">
-          <div class="row-kind"><b>Power BI</b>Oct 2025</div>
-          <div><h3>New Power BI feature: user-defined functions</h3><p><span class="en">Package DAX logic once and reuse it everywhere.</span><span class="th">เขียน DAX ครั้งเดียว แล้วใช้ซ้ำได้ทุกที่</span></p></div>
-          <div class="row-links"><a class="text-link" href="https://medium.com/@srlk/new-power-bi-feature-user-defined-functions-ab43b1163c56" target="_blank" rel="noopener">Medium <i data-i="external"></i></a></div>
-        </div>
-        <div class="row">
-          <div class="row-kind"><b><span class="en">Career</span><span class="th">สายอาชีพ</span></b>Jul 2025</div>
-          <div><h3>รีวิวตรงไปตรงมา: ผมเรียนคอร์ส Road to Data Engineer 3.0 by DataTH</h3><p><span class="en">What a BI analyst got out of a data engineering course (in Thai).</span><span class="th">คนทำ BI ได้อะไรจากคอร์ส Data Engineering</span></p></div>
-          <div class="row-links"><a class="text-link" href="https://medium.com/@srlk/รีวิวตรงไปตรงมา-ผมเรียนคอร์ส-road-to-data-engineer-3-0-by-datath-แล้วได้อะไรกลับมา-49a19baa4490" target="_blank" rel="noopener">Medium <i data-i="external"></i></a></div>
+        <p class="lead"><span class="en">Echo is the AI data agent I built for NorthBear. Every answer shows the SQL and the source rows behind it, so nothing has to be taken on trust.</span><span class="th">Echo คือผู้ช่วย AI ด้านข้อมูลที่ผมสร้างขึ้น ทุกคำตอบอ้างอิงตัวเลขจากข้อมูลจริงโดยตรง จึงตรวจสอบย้อนกลับได้เสมอ</span></p>
+        <div class="btn-row">
+          <a class="btn small" href="playground.html#echo"><span class="en">Ask Echo about this hotel yourself</span><span class="th">ลองถาม Echo เรื่องโรงแรมนี้ด้วยตัวเอง</span></a>
+          <a class="btn small ghost" href="projects.html"><span class="en">See all 10 projects</span><span class="th">ดูผลงานทั้งหมด 10 ชิ้น</span></a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== Contact ===== -->
-  <section class="section" id="contact" style="padding-top:0">
+  <section class="section" id="contact" style="padding-top:16px">
     <div class="wrap">
       <div class="panel two">
         <div>
-          <h2><span class="en">Hiring, or have a project?</span><span class="th">กำลังหาคน <span style="white-space:nowrap">หรือมีโปรเจกต์?</span></span></h2>
+          <h2><span class="en">Let's talk.</span><span class="th">ทักคุยกันได้เลยครับ</span></h2>
           <div class="two-ways">
-            <div><h3 class="h4"><span class="en">Hiring for analytics engineering</span><span class="th">หาคนทำ analytics engineering</span></h3><p><span class="en">My CV has the full history. Message me on LinkedIn or email <a href="mailto:sarach.srik@gmail.com">sarach.srik@gmail.com</a>.</span><span class="th">ประวัติเต็มอยู่ใน CV ทักมาทาง LinkedIn หรืออีเมล <a href="mailto:sarach.srik@gmail.com">sarach.srik@gmail.com</a> ได้เลย</span></p></div>
-            <div><h3 class="h4"><span class="en">A project for your business</span><span class="th">โปรเจกต์ให้ธุรกิจของคุณ</span></h3><p><span class="en">A dashboard, a data health check, an AI agent like Echo, or a workshop. Use the form.</span><span class="th">dashboard, ตรวจสุขภาพข้อมูล, AI agent แบบ Echo หรือเวิร์กช็อป กรอกฟอร์มได้เลย</span></p></div>
+            <div data-only-lens="hiring"><h3 class="h4"><span class="en">Hiring for Senior Data Analyst / Analytics Engineering</span><span class="th">ชวนร่วมงานตำแหน่ง Senior Data Analyst / Analytics Engineer</span></h3><p><span class="en">Download my CV, call <a href="tel:+66625469797">+66-62546-9797</a>, message me on LinkedIn, or send the role details here.</span><span class="th">ดาวน์โหลด CV โทร <a href="tel:+66625469797">062-546-9797</a> ทัก LinkedIn หรือส่งรายละเอียดตำแหน่งงานทางฟอร์มนี้ได้เลยครับ</span></p></div>
+            <div data-only-lens="client" hidden><h3 class="h4"><span class="en">SME Dashboards, Data Cleanup &amp; Echo AI Setup</span><span class="th">รับจัดระเบียบไฟล์ Excel ทำแดชบอร์ด และติดผู้ช่วย AI</span></h3><p><span class="en">Tell me which numbers disagree today or call <a href="tel:+66625469797">+66-62546-9797</a> for a free 15-minute scope check.</span><span class="th">เล่าปัญหาไฟล์และตัวเลขที่อยากเห็น หรือโทร <a href="tel:+66625469797">062-546-9797</a> คุยสั้นๆ 15 นาทีฟรีได้เลยครับ</span></p></div>
+            <div data-only-lens="learner" hidden><h3 class="h4"><span class="en">NorthBear Courses, Waitlist &amp; Career Questions</span><span class="th">สอบถามคอร์สเรียน NorthBear / แจ้งเตือนคอร์สใหม่ / ปรึกษาสายงาน</span></h3><p><span class="en">Ask about SQL/BI learning paths, request notification for upcoming Excel/Power BI courses, or book 1-on-1 mentoring.</span><span class="th">ถามแนวทางย้ายสาย Data ขอแจ้งเตือนเมื่อคอร์ส Excel/Power BI เปิด หรือสอบถามการติวตัวต่อตัวได้เลยครับ</span></p></div>
           </div>
-          <p class="small muted" style="margin-top:18px"><span class="en">I reply within two working days.</span><span class="th">ผมตอบกลับภายใน 2 วันทำการ</span></p>
+          <p class="small muted" style="margin-top:14px"><span class="en">I reply within 24 hours on working days.</span><span class="th">ผมตอบกลับภายใน 24 ชม. ในวันทำการ</span></p>
           <div class="contact-lines">
-            <a href="mailto:sarach.northbear+consulting@gmail.com"><i data-i="mail"></i>sarach.northbear+consulting@gmail.com</a>
+            <a href="mailto:sarach.srik@gmail.com"><i data-i="mail"></i>sarach.srik@gmail.com</a>
+            <a href="tel:+66625469797">+66-62546-9797</a>
+            <button type="button" class="ux-copy-btn" data-copy-text="sarach.srik@gmail.com" style="width:fit-content"><span class="en">Copy email</span><span class="th">คัดลอกอีเมล</span></button>
             <a href="https://www.linkedin.com/in/sarach-sriklab-b1669715a/" target="_blank" rel="noopener"><i data-i="linkedin"></i>LinkedIn</a>
-            <a href="images/sarach-sriklab-resume.pdf"><i data-i="file"></i><span class="en">Download my CV</span><span class="th">ดาวน์โหลด CV</span></a>
+            <a data-only-lens="hiring" href="images/sarach-sriklab-resume.pdf" target="_blank" rel="noopener"><i data-i="file"></i><span class="en">Download CV (PDF)</span><span class="th">ดาวน์โหลด CV (PDF)</span></a>
           </div>
         </div>
         <form class="form" data-nb-form="contact">
@@ -288,11 +409,12 @@ order by commission desc;</code></pre>
             <div class="field"><label for="c-type"><span class="en">What you need</span><span class="th">ต้องการอะไร</span></label>
               <select id="c-type" name="ProjectType" required>
                 <option value="" data-en="Choose one" data-th="เลือก 1 อย่าง">Choose one</option>
-                <option value="Job opportunity" data-en="A job opportunity" data-th="ชวนร่วมงาน">A job opportunity</option>
-                <option value="Done-for-you Echo" data-en="AI data agent (like Echo)" data-th="AI data agent (แบบ Echo)">AI data agent (like Echo)</option>
-                <option value="Dashboard Development" data-en="A dashboard" data-th="Dashboard">A dashboard</option>
-                <option value="Data health check" data-en="A data health check" data-th="ตรวจสุขภาพข้อมูล">A data health check</option>
-                <option value="Training" data-en="Training or a workshop" data-th="อบรมหรือเวิร์กช็อป">Training or a workshop</option>
+                <option value="Job opportunity" data-en="A job opportunity / interview" data-th="ชวนร่วมงาน / นัดสัมภาษณ์">A job opportunity / interview</option>
+                <option value="Done-for-you Echo" data-en="AI data agent (like Echo)" data-th="ติดตั้งผู้ช่วย AI สรุปยอด (Echo)">AI data agent (like Echo)</option>
+                <option value="Dashboard Development" data-en="Business dashboard &amp; data cleanup" data-th="ทำแดชบอร์ดและจัดระเบียบไฟล์">Business dashboard &amp; data cleanup</option>
+                <option value="Data health check" data-en="Data health check" data-th="ตรวจสุขภาพข้อมูลธุรกิจ">Data health check</option>
+                <option value="NorthBear Course" data-en="NorthBear course / notify me / career advice" data-th="สอบถามคอร์สเรียน / แจ้งเตือนคอร์สใหม่ / ปรึกษาสายงาน">NorthBear course / notify me / career advice</option>
+                <option value="Training" data-en="Team workshop or 1-on-1 coaching" data-th="เวิร์กช็อปให้ทีม หรือสอนตัวต่อตัว">Team workshop or 1-on-1 coaching</option>
                 <option value="General Inquiry" data-en="Something else" data-th="อย่างอื่น">Something else</option>
               </select></div>
             <div class="field"><label for="c-time"><span class="en">When</span><span class="th">เมื่อไหร่</span></label>
@@ -303,7 +425,7 @@ order by commission desc;</code></pre>
                 <option value="Exploring" data-en="Just exploring" data-th="แค่ดูไว้ก่อน">Just exploring</option>
               </select></div>
           </div>
-          <div class="field"><label for="c-msg"><span class="en">The role, or the question your data should answer</span><span class="th">ตำแหน่งงาน หรือคำถามที่ข้อมูลของคุณควรตอบ</span></label><textarea id="c-msg" name="Message" rows="5" required maxlength="1000" data-ph-en="For example: which of our branches is losing money, and why?" data-ph-th="เช่น สาขาไหนขาดทุน และเพราะอะไร"></textarea></div>
+          <div class="field"><label for="c-msg"><span class="en">Message (role details, business question, or course topic)</span><span class="th">รายละเอียด (ตำแหน่งงาน โจทย์ธุรกิจ หรือหัวข้อที่อยากเรียน)</span></label><textarea id="c-msg" name="Message" rows="5" required maxlength="1000" data-ph-en="Share the role/team, the business question you want answered, or the course topic you need." data-ph-th="เช่น รายละเอียดตำแหน่งงาน ปัญหาไฟล์ยอดขาย หรือคอร์สที่อยากให้แจ้งเตือน"></textarea></div>
           <div><button class="btn" type="submit"><span class="en">Send message</span><span class="th">ส่งข้อความ</span><i data-i="send"></i></button></div>
           <p class="form-msg" aria-live="polite"></p>
         </form>
@@ -317,6 +439,8 @@ order by commission desc;</code></pre>
 <script src="assets/nb/data.js"></script>
 <script src="assets/nb/nights.js"></script>
 <script src="assets/nb/nb.js"></script>
+<script src="assets/nb/ux100.js"></script>
+<script src="assets/nb/v7.js"></script>
 <script src="assets/nb/story.js"></script>
 </body>
 </html>

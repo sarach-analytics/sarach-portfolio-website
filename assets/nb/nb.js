@@ -3,7 +3,7 @@
   'use strict';
 
   var FORM_URL = 'https://script.google.com/macros/s/AKfycbxlSIEmI4CZ3hd9-LlyZBTOeCrcJtVNZu82CGeODS5xlYWHJP-op5aEYOoYL5H-Qn1S/exec';
-  var EMAIL = 'sarach.northbear+consulting@gmail.com';
+  var EMAIL = 'sarach.srik@gmail.com';
   var GA_ID = 'G-5RNLTE0WPS'; // GA4 Measurement ID (G-XXXXXXXXXX). Empty = analytics off.
 
   /* ---------- storage that never throws ---------- */
@@ -138,10 +138,10 @@
   /* ---------- header + footer ---------- */
   var NAV = [
     ['work', 'projects.html', 'Work', 'ผลงาน'],
+    ['volve', 'volve-analytics.html', 'Oil & Gas Lab', 'แล็บ Oil & Gas'],
     ['play', 'playground.html', 'Playground', 'ลองเล่น'],
-    ['learn', 'courses.html', 'Learn', 'คอร์ส'],
-    ['hire', 'services.html', 'Work with me', 'จ้างงาน'],
-    ['writing', 'blog.html', 'Writing', 'บทความ'],
+    ['learn', 'courses.html', 'Learn', 'คอร์สฟรี'],
+    ['hire', 'services.html', 'Services', 'บริการ SME'],
     ['about', 'about.html', 'About', 'เกี่ยวกับผม']
   ];
   function header(page) {
@@ -153,6 +153,7 @@
       '<a class="wordmark" href="index.html" aria-label="Sarach Sriklab, home">' + MARK + '<span>Sarach Sriklab</span></a>' +
       '<nav class="nav" id="site-nav" aria-label="Main">' + links + '</nav>' +
       '<div class="header-tools">' +
+      '<button class="ux-kbd-btn" type="button" data-open-cmd aria-label="Quick search (Cmd+K)"><span class="kbd-text"><span class="en">Search</span><span class="th">ค้นหา</span></span><kbd>⌘K</kbd></button>' +
       '<button class="pill-btn theme-btn" type="button" aria-label="Switch light or dark / สลับโหมดสว่างหรือมืด">' + icon('sun', 'icon-sun') + icon('moon', 'icon-moon') + '</button>' +
       '<button class="pill-btn lang-btn" type="button" aria-label="Switch language / เปลี่ยนภาษา">' + icon('globe') + '<span class="lang-label">TH</span></button>' +
       '<button class="pill-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">' + icon('menu') + '<span class="sr-only">Menu</span></button>' +
@@ -160,22 +161,34 @@
       '</header>';
   }
   function footer() {
-    var links = NAV.map(function (n) { return '<li><a href="' + n[1] + '"><span class="en">' + n[2] + '</span><span class="th">' + n[3] + '</span></a></li>'; }).join('');
+    var links = NAV.map(function (n) { return '<li><a href="' + n[1] + '"><span class="en">' + n[2] + '</span><span class="th">' + n[3] + '</span></a></li>'; }).join('') +
+      '<li><a href="blog.html"><span class="en">Writing</span><span class="th">บทความ</span></a></li>';
     return '<footer class="site-footer"><div class="wrap">' +
-      '<div class="footer-cta"><h2><span class="en">Let\'s find the one number your business should steer by.</span><span class="th">มาหาตัวเลขเดียวที่ธุรกิจของคุณควรใช้นำทางกัน</span></h2>' +
-      '<div class="btn-row"><a class="btn" href="services.html#start"><span class="en">Start with a short call</span><span class="th">เริ่มจากคุยสั้น ๆ</span></a>' +
-      '<a class="btn ghost" href="playground.html"><span class="en">Try the Playground</span><span class="th">ไปลองเล่น</span></a></div></div>' +
+      '<div class="footer-cta" data-only-lens="hiring"><h2><span class="en">Let\'s build the data model your whole team can trust.</span><span class="th">มาสร้างระบบข้อมูลที่ทั้งทีมเชื่อถือและใช้ตัดสินใจร่วมกันได้</span></h2>' +
+      '<div class="btn-row"><a class="btn" href="images/sarach-sriklab-resume.pdf" target="_blank" rel="noopener"><span class="en">Download CV (PDF)</span><span class="th">ดาวน์โหลด CV (PDF)</span></a>' +
+      '<a class="btn ghost" href="services.html#start"><span class="en">Discuss a business project</span><span class="th">ปรึกษาโปรเจกต์ธุรกิจ</span></a></div></div>' +
+      '<div class="footer-cta" data-only-lens="client" hidden><h2><span class="en">Ready to get clear daily profit &amp; sales numbers without spreadsheet chaos?</span><span class="th">พร้อมเปลี่ยนไฟล์ Excel ที่วุ่นวาย ให้เป็นตัวเลขกำไร-ยอดขายที่ชัดทุกเช้าแล้วหรือยัง?</span></h2>' +
+      '<div class="btn-row"><a class="btn" href="services.html#estimator"><span class="en">Estimate scope &amp; price (15s)</span><span class="th">ประเมินราคาคงที่ (15 วิ)</span></a>' +
+      '<a class="btn ghost" href="tel:+66625469797"><span class="en">Call +66-62546-9797</span><span class="th">โทรคุย 15 นาที · 062-546-9797</span></a></div></div>' +
+      '<div class="footer-cta" data-only-lens="learner" hidden><h2><span class="en">Start learning SQL, BI, and AI workflows on real data — free.</span><span class="th">เริ่มฝึก SQL, Dashboard และการทำงานคู่กับ AI บนข้อมูลจริง — ฟรี</span></h2>' +
+      '<div class="btn-row"><a class="btn" href="courses/course-sql-lesson.html"><span class="en">Start Free SQL Lesson 1</span><span class="th">เริ่มเรียน SQL บทที่ 1 ฟรี</span></a>' +
+      '<a class="btn ghost" href="playground.html"><span class="en">Open 4-Game Playground</span><span class="th">เปิด Playground ลองเล่น 4 เกม</span></a></div></div>' +
       '<div class="footer-grid">' +
       '<div><a class="wordmark" href="index.html">' + MARK + '<span>Sarach Sriklab</span></a>' +
-      '<p class="muted small" style="margin-top:12px;max-width:40ch"><span class="en">Data analyst who works alongside AI. The person behind NorthBear, a data and AI education and consulting brand.</span><span class="th">Data Analyst ที่ทำงานคู่กับ AI และเป็นคนเบื้องหลัง NorthBear แบรนด์สอนและรับงานด้าน data และ AI</span></p>' +
-      '<div class="social"><a href="https://github.com/sarach-analytics" aria-label="GitHub">' + icon('github') + '</a><a href="https://www.linkedin.com/in/sarach-sriklab-b1669715a/" aria-label="LinkedIn">' + icon('linkedin') + '</a><a href="https://medium.com/@srlk" aria-label="Medium">' + icon('pen') + '</a><a href="mailto:' + EMAIL + '" aria-label="Email">' + icon('mail') + '</a></div></div>' +
+      '<p class="muted small" data-only-lens="hiring" style="margin-top:12px;max-width:42ch"><span class="en">Data Analyst &amp; Analytics Engineer working alongside AI. 2+ yrs Google BigQuery &amp; GCP, Power BI Centralization (530+ hotels), dbt &amp; Star Schema. Founder of NorthBear.</span><span class="th">Data Analyst &amp; Analytics Engineer ที่ทำงานคู่กับ AI มีประสบการณ์ Google BigQuery/GCP 2+ ปี, Power BI 530+ โรงแรม, dbt และ Star Schema ผู้ก่อตั้ง NorthBear</span></p>' +
+      '<p class="muted small" data-only-lens="client" hidden style="margin-top:12px;max-width:42ch"><span class="en">Helping SME owners clean messy spreadsheets, unify sales &amp; accounting numbers, and launch clear dashboards &amp; AI morning recaps. Experience across 530+ hotels.</span><span class="th">ช่วยเจ้าของธุรกิจจัดระเบียบไฟล์ Excel รวมยอดขาย-บัญชีให้ตรงกัน ทำแดชบอร์ดดูง่ายบนมือถือ และติดผู้ช่วย AI สรุปยอดทุกเช้า จากประสบการณ์วางระบบโรงแรม 530+ แห่ง</span></p>' +
+      '<p class="muted small" data-only-lens="learner" hidden style="margin-top:12px;max-width:42ch"><span class="en">Founder of NorthBear — free hands-on SQL, BI, and AI analytics learning built on realistic business datasets.</span><span class="th">ผู้ก่อตั้ง NorthBear — แหล่งเรียนฟรี SQL, Dashboard และวิธีทำงานคู่กับ AI จากชุดข้อมูลธุรกิจจำลองที่เหมือนงานจริง</span></p>' +
+      '<div class="social"><a href="https://github.com/sarach-analytics" aria-label="GitHub">' + icon('github') + '</a><a href="https://www.linkedin.com/in/sarach-sriklab-b1669715a/" aria-label="LinkedIn">' + icon('linkedin') + '</a><a href="https://medium.com/@srlk" aria-label="Medium">' + icon('pen') + '</a><a href="mailto:sarach.srik@gmail.com" aria-label="Email">' + icon('mail') + '</a></div></div>' +
       '<div><h2 class="h4"><span class="en">Site</span><span class="th">เมนู</span></h2><ul>' + links + '</ul></div>' +
       '<div><h2 class="h4"><span class="en">Get in touch</span><span class="th">ติดต่อ</span></h2><ul>' +
       '<li><a href="index.html#contact"><span class="en">Send a message</span><span class="th">ส่งข้อความ</span></a></li>' +
-      '<li><a href="mailto:' + EMAIL + '">' + EMAIL.replace('+', '+<wbr>') + '</a></li>' +
-      '<li><a href="images/sarach-sriklab-resume.pdf"><span class="en">Download CV (PDF)</span><span class="th">ดาวน์โหลด CV (PDF)</span></a></li></ul></div>' +
+      '<li><a href="mailto:sarach.srik@gmail.com">sarach.srik@gmail.com</a></li>' +
+      '<li><a href="tel:+66625469797">+66-62546-9797</a></li>' +
+      '<li data-only-lens="hiring"><a href="images/sarach-sriklab-resume.pdf" target="_blank" rel="noopener"><span class="en">Download CV (PDF)</span><span class="th">ดาวน์โหลด CV (PDF)</span></a></li>' +
+      '<li data-only-lens="client" hidden><a href="services.html#estimator"><span class="en">15s Scope Estimator</span><span class="th">ประเมินราคา (15 วิ)</span></a></li>' +
+      '<li data-only-lens="learner" hidden><a href="courses/course-sql-lesson.html"><span class="en">Start Free SQL Course</span><span class="th">เริ่มเรียน SQL ฟรี</span></a></li></ul></div>' +
       '</div>' +
-      '<div class="footer-base"><span>&copy; ' + new Date().getFullYear() + ' Sarach Sriklab' + (GA_ID ? ' &middot; <a href="#" data-consent-open><span class="en">Cookie settings</span><span class="th">ตั้งค่า cookie</span></a>' : '') + '</span><span><span class="en">Charts on this site use Seaside Boutique Hotel, a fictional hotel dataset.</span><span class="th">กราฟในเว็บนี้ใช้ข้อมูล Seaside Boutique Hotel ซึ่งเป็นโรงแรมสมมติ</span></span></div>' +
+      '<div class="footer-base"><span>&copy; ' + new Date().getFullYear() + ' Sarach Sriklab' + (GA_ID ? ' &middot; <a href="#" data-consent-open><span class="en">Cookie settings</span><span class="th">ตั้งค่า cookie</span></a>' : '') + '</span><span><span class="en">Hotel charts use fictional Seaside Boutique Hotel data; Volve lab models Equinor Volve public field structure.</span><span class="th">กราฟโรงแรมใช้ข้อมูลสมมติ Seaside Boutique Hotel ส่วนแล็บ Volve จำลองจากโครงสร้างข้อมูลเปิด Equinor Volve</span></span></div>' +
       '</div></footer>';
   }
 
@@ -245,7 +258,7 @@
       if (opts.extra) Object.keys(opts.extra).forEach(function (k) { if (!data.get(k)) data.set(k, opts.extra[k]); });
       fetch(FORM_URL, { method: 'POST', body: data })
         .then(function () {
-          if (msg) { msg.className = 'form-msg ok'; msg.textContent = opts.ok ? t(opts.ok[0], opts.ok[1]) : t('Thanks. I reply within two working days.', 'ขอบคุณครับ ผมจะตอบกลับภายใน 2 วันทำการ'); }
+          if (msg) { msg.className = 'form-msg ok'; msg.textContent = opts.ok ? t(opts.ok[0], opts.ok[1]) : t('Thanks. I reply within 24 hours on working days.', 'ขอบคุณครับ ผมจะตอบกลับภายใน 24 ชม. ในวันทำการ'); }
           track('generate_lead', { form_kind: form.getAttribute('data-nb-form') || 'contact', topic: data.get('ProjectType') || '' });
           form.reset(); applyLang(lang());
         })
@@ -298,7 +311,25 @@
     renderStars();
     initAnalytics();
     applyTheme(theme());
-    applyLang(load('nb-lang', 'en') === 'th' ? 'th' : 'en');
+    var urlLang = null;
+    try { urlLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    var savedLang = load('nb-lang', null);
+    var browserTh = (navigator.language || '').toLowerCase().indexOf('th') === 0;
+    var initLang = (urlLang === 'th' || urlLang === 'en') ? urlLang : (savedLang === 'th' || savedLang === 'en' ? savedLang : (browserTh ? 'th' : 'en'));
+    applyLang(initLang);
+    // Ensure UX100 stylesheet & engine are always loaded even on legacy subpages
+    if (!document.querySelector('link[href*="ux100.css"]')) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'assets/nb/ux100.css'; document.head.appendChild(l);
+    }
+    if (!document.querySelector('link[href*="v7.css"]')) {
+      var l7 = document.createElement('link'); l7.rel = 'stylesheet'; l7.href = 'assets/nb/v7.css'; document.head.appendChild(l7);
+    }
+    if (!window.UX100 && !document.querySelector('script[src*="ux100.js"]')) {
+      var sc = document.createElement('script'); sc.src = 'assets/nb/ux100.js'; document.body.appendChild(sc);
+    }
+    if (!document.querySelector('script[src*="v7.js"]')) {
+      var sc7 = document.createElement('script'); sc7.src = 'assets/nb/v7.js'; document.body.appendChild(sc7);
+    }
     // The header is injected after the browser's own jump to #id, so jump again once the page is laid out.
     if (location.hash.length > 1) {
       window.addEventListener('load', function () {

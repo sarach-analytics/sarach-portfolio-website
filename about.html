@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));</script>
+  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"light");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Sarach Sriklab</title>
   <meta name="title-en" content="About Sarach Sriklab">
@@ -27,6 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/nb/nb.css">
+  <link rel="stylesheet" href="assets/nb/ux100.css">
 </head>
 <body>
 <div id="nb-header" data-page="about"></div>
@@ -37,11 +38,12 @@
     <div>
       <h1><span class="en">I'm Sarach. Friends call me Aou.</span><span class="th">ผมชื่อสารัช เพื่อน ๆ เรียกผมว่า Aou</span></h1>
       <p class="lead"><span class="en">I'm an analytics engineer. I build the metrics and data models that teams report from, and I let AI draft while I decide.</span><span class="th">ผมเป็น analytics engineer สร้าง metric และ data model ที่ทีมต่าง ๆ ใช้ทำรายงาน โดยให้ AI ช่วยร่าง ส่วนผมเป็นคนตัดสินใจ</span></p>
-      <p style="margin-top:18px"><span class="en">I trained as an industrial engineer, then found my way into data: supply-chain reporting at DHL, digital analytics at Predictive, BI for a 500+ hotel group at Minor, and now analytics engineering on dbt and Redshift at Juzmatch. The tools kept changing. The craft didn't: agree the question, define the metric, model and test the data, tell the story, and make sure someone acts on it.</span><span class="th">ผมเรียนวิศวกรรมอุตสาหการ แล้วค่อย ๆ เข้ามาสายข้อมูล ทำรายงานซัพพลายเชนที่ DHL วิเคราะห์ดิจิทัลที่ Predictive ทำ BI ให้เครือโรงแรม 500+ แห่งที่ Minor และตอนนี้ทำ analytics engineering บน dbt และ Redshift ที่ Juzmatch เครื่องมือเปลี่ยนไปเรื่อย ๆ แต่หลักการไม่เปลี่ยน คือตกลงคำถามให้ชัด กำหนด metric ออกแบบและเทสต์ข้อมูล เล่าเรื่อง และทำให้มีคนลงมือจริง</span></p>
+      <p style="margin-top:18px"><span class="en">I trained as an industrial engineer, then found my way into data: supply-chain reporting at DHL, digital analytics at Predictive, BI for a 530+ hotel group at Minor, and now analytics engineering on dbt and Redshift at Juzmatch. The tools kept changing. The craft didn't: agree the question, define the metric, model and test the data, tell the story, and make sure someone acts on it.</span><span class="th">ผมเรียนวิศวกรรมอุตสาหการ แล้วค่อย ๆ เข้ามาสายข้อมูล ทำรายงานซัพพลายเชนที่ DHL วิเคราะห์ดิจิทัลที่ Predictive ทำ BI ให้เครือโรงแรม 530+ แห่งที่ Minor และตอนนี้ทำ analytics engineering บน dbt และ Redshift ที่ Juzmatch เครื่องมือเปลี่ยนไปเรื่อย ๆ แต่หลักการไม่เปลี่ยน คือตกลงคำถามให้ชัด กำหนด metric ออกแบบและเทสต์ข้อมูล เล่าเรื่อง และทำให้มีคนลงมือจริง</span></p>
       <p style="margin-top:14px"><span class="en">Outside work I run NorthBear, named after the Great Bear: the stars that point to the North Star. NorthBear helps analysts and small businesses find the one metric that matters, through courses and done-for-you work.</span><span class="th">นอกเวลางานผมทำ NorthBear ชื่อมาจากกลุ่มดาวหมีใหญ่ ซึ่งชี้ไปที่ดาวเหนือ NorthBear ช่วยนักวิเคราะห์และธุรกิจเล็ก ๆ หา metric ตัวเดียวที่สำคัญ ผ่านคอร์สเรียนและบริการรับทำ</span></p>
       <div class="btn-row">
-        <a class="btn" href="images/sarach-sriklab-resume.pdf"><i data-i="download"></i><span class="en">Download CV</span><span class="th">ดาวน์โหลด CV</span></a>
-        <a class="btn ghost" href="index.html#contact"><span class="en">Get in touch</span><span class="th">ติดต่อผม</span></a>
+        <a class="btn" href="images/sarach-sriklab-resume.pdf" target="_blank" rel="noopener"><i data-i="download"></i><span class="en">Download CV (Updated)</span><span class="th">ดาวน์โหลด CV (ล่าสุด)</span></a>
+        <button class="btn ghost" type="button" data-open-brief><i data-i="briefcase"></i><span class="en">30s Recruiter Brief</span><span class="th">สรุป 30 วิสำหรับ Recruiter</span></button>
+        <a class="btn ghost" href="volve-analytics.html"><i data-i="database"></i><span class="en">Oil &amp; Gas Lab</span><span class="th">แล็บ Oil &amp; Gas</span></a>
       </div>
     </div>
     <div style="max-width:380px">
@@ -68,7 +70,7 @@
           <p class="when"><span class="en">Feb 2024 to Jun 2026</span><span class="th">ก.พ. 2024 ถึง มิ.ย. 2026</span></p>
           <h3>BI Analyst, Minor Hotels</h3>
           <ul>
-            <li><span class="en">One performance view for 500+ hotels across Europe, Australia and Thailand</span><span class="th">รายงานผลประกอบการชุดเดียวของโรงแรม 500+ แห่งในยุโรป ออสเตรเลีย และไทย</span></li>
+            <li><span class="en">One performance view for 530+ hotels across Europe, Australia and Thailand</span><span class="th">รายงานผลประกอบการชุดเดียวของโรงแรม 530+ แห่งในยุโรป ออสเตรเลีย และไทย</span></li>
             <li><span class="en">Budget and forecast tracking, a watchlist, competitor benchmarks, 30% faster loads</span><span class="th">ติดตามเทียบงบและพยากรณ์ watchlist เทียบคู่แข่ง และโหลดเร็วขึ้น 30%</span></li>
             <li><span class="en">Helped move the data lake from AWS to GCP</span><span class="th">ช่วยย้าย data lake จาก AWS ไป GCP</span></li>
           </ul>
@@ -129,6 +131,27 @@
           <div class="tags" style="margin-top:4px"><span>Power BI / DAX</span><span>Tableau</span><span>Airflow</span><span>Athena / Presto</span><span>GCP</span><span>GA4</span><span>Tag Manager</span></div>
         </div>
         <div>
+          <h3 class="h4"><span class="en">Enterprise Skills Matrix</span><span class="th">ผังทักษะระดับองค์กร</span></h3>
+          <div class="ux-matrix" style="margin-top:10px">
+            <div class="ux-matrix-card">
+              <h3>Databases &amp; SQL</h3>
+              <div class="tags"><span>SQL (Advanced)</span><span>PostgreSQL</span><span>Google BigQuery (2+ yrs)</span><span>AWS Redshift</span><span>Presto SQL</span></div>
+            </div>
+            <div class="ux-matrix-card">
+              <h3>Data Warehouse &amp; ETL</h3>
+              <div class="tags"><span>Star Schema</span><span>SCD Type 2</span><span>Medallion</span><span>Dataform</span><span>dbt</span><span>Airflow</span></div>
+            </div>
+            <div class="ux-matrix-card">
+              <h3>BI &amp; Visualization</h3>
+              <div class="tags"><span>Power BI (DAX / Power Query)</span><span>Centralization</span><span>Evidence</span><span>Tableau</span><span>Looker</span></div>
+            </div>
+            <div class="ux-matrix-card">
+              <h3>Governance, Python &amp; AI</h3>
+              <div class="tags"><span>Data Dictionary</span><span>Data Quality Tests</span><span>Python (Pandas)</span><span>AI Data Agents</span><span>Git</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
           <h3 class="h4"><span class="en">Education</span><span class="th">การศึกษา</span></h3>
           <ul>
             <li><span class="en">M.Eng., Logistics and Supply Chain Systems Engineering, SIIT, Thammasat University (2022)</span><span class="th">วศ.ม. วิศวกรรมระบบโลจิสติกส์และโซ่อุปทาน SIIT มหาวิทยาลัยธรรมศาสตร์ (2022)</span></li>
@@ -151,5 +174,6 @@
 
 <div id="nb-footer"></div>
 <script src="assets/nb/nb.js"></script>
+<script src="assets/nb/ux100.js"></script>
 </body>
 </html>

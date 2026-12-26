@@ -1,0 +1,349 @@
+/* =====================================================================
+   Sarach Sriklab Portfolio — v7.0 WOW Layer (Wave 2: Iter #101–#200)
+   Bespoke Pastel Icon Badges · Micro-Sparklines · 3-Audience Workbench
+   Interactive Data Lineage · Before/After Transformation · Volve v2
+   ===================================================================== */
+
+/* Ensure HTML [hidden] and audience-lens visibility always win over flex/grid display rules */
+[hidden],
+[data-only-lens][hidden] {
+  display: none !important;
+}
+
+/* v8.0 Hero Instant Contact Strip & 2-Card Flagship Proof Grid */
+.v8-direct-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ux-border);
+  font-family: var(--f-ui); font-size: .82rem; color: var(--muted);
+}
+.v8-direct-strip a, .v8-direct-strip button {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--navy); text-decoration: none; font-weight: 500;
+  background: none; border: none; padding: 0; cursor: pointer;
+}
+.v8-direct-strip a:hover, .v8-direct-strip button:hover { color: var(--ux-accent-ink); }
+.v8-proof-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+}
+@media (max-width: 860px) { .v8-proof-grid { grid-template-columns: 1fr; } }
+.v8-proof-card {
+  padding: 24px 26px; border-radius: var(--ux-radius-lg);
+  background: var(--ux-surface-1); border: 1px solid var(--ux-border);
+  box-shadow: var(--ux-shadow-sm); display: grid; align-content: space-between; gap: 14px;
+  transition: transform .16s, box-shadow .16s, border-color .16s;
+}
+.v8-proof-card:hover { transform: translateY(-2px); box-shadow: var(--ux-shadow-md); border-color: var(--ux-border-strong); }
+.v8-mode-hero {
+  background: var(--ux-hero-grad); border: 1px solid var(--ux-border);
+  border-radius: var(--ux-radius-lg); padding: clamp(22px, 3.2vw, 38px);
+  box-shadow: var(--ux-shadow-md); display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+  gap: 28px; align-items: center;
+}
+.v8-mode-hero-main { display: grid; gap: 14px; }
+.v8-roadmap {
+  padding: 20px 22px; border-radius: var(--ux-radius);
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+  display: grid; gap: 12px;
+}
+.v8-roadmap-head {
+  font-family: var(--f-ui); font-size: .75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--ux-accent-ink);
+}
+.v8-roadmap-step {
+  display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 10px 12px; border-radius: var(--ux-radius-sm);
+  background: var(--ux-surface-1); border: 1px solid var(--ux-border);
+}
+.v8-roadmap-num {
+  width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--ux-accent-dim); color: var(--ux-accent-ink);
+  font-family: var(--f-ui); font-size: .76rem; font-weight: 700;
+}
+.v8-roadmap-step b { display: block; font-size: .88rem; color: var(--navy-deep); font-weight: 600; }
+.v8-roadmap-step small { display: block; font-size: .78rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.v8-avail-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--f-ui); font-size: .78rem; font-weight: 500; color: var(--navy);
+}
+.v8-avail-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--ux-good); flex: none;
+  box-shadow: 0 0 0 3px var(--ux-good-dim);
+}
+@media (max-width: 940px) {
+  .v8-mode-hero { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* ---------- 1. Pastel Icon Containers & Micro-Sparklines (Batch 11) ---------- */
+.v7-ico {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: inline-grid; place-items: center; flex: none;
+  background: var(--ux-accent-dim); color: var(--ux-accent-ink);
+  border: 1px solid color-mix(in srgb, var(--ux-accent) 18%, transparent);
+}
+.v7-ico.sky { background: var(--ux-blue-dim); color: var(--ux-blue); border-color: var(--ux-blue-border); }
+.v7-ico.mint { background: var(--ux-good-dim); color: var(--ux-good); border-color: var(--ux-good-border); }
+.v7-ico.amber { background: var(--ux-amber-dim); color: var(--ux-amber); border-color: var(--ux-amber-border); }
+.v7-ico.rose { background: var(--ux-bad-dim); color: var(--ux-bad); border-color: var(--ux-bad-border); }
+.v7-ico svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Portrait Trust Anchor inside Hero */
+.v7-identity {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px;
+}
+.v7-avatar {
+  width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+  border: 2px solid var(--ux-surface-1);
+  box-shadow: 0 0 0 1px var(--ux-border-strong), 0 4px 12px -4px rgba(15, 23, 42, .18);
+  flex: none;
+}
+.v7-id-meta { display: grid; gap: 2px; min-width: 0; }
+.v7-id-name { font-family: var(--f-head); font-weight: 700; font-size: .96rem; color: var(--navy-deep); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.v7-verified {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--f-ui); font-size: .7rem; font-weight: 600;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--ux-accent-dim); color: var(--ux-accent-ink);
+}
+.v7-id-sub { font-size: .8rem; color: var(--muted); }
+
+/* Enhanced Metric Cards with Pastel Icon + Sparkline */
+.v7-metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.v7-spark { width: 64px; height: 22px; overflow: visible; }
+
+/* Subtle scroll-reveal entrance (respects reduced motion) */
+.v7-reveal { opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .45s ease; }
+.v7-reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ---------- 2. 3-Audience Interactive WOW Workbench (Batch 13–14) ---------- */
+.v7-workbench {
+  border-radius: var(--ux-radius-lg);
+  background: var(--ux-surface-1);
+  border: 1px solid var(--ux-border);
+  box-shadow: var(--ux-shadow-md);
+  overflow: hidden;
+}
+.v7-wb-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 18px 24px;
+  background: var(--ux-hero-grad);
+  border-bottom: 1px solid var(--ux-border);
+}
+.v7-wb-tabs {
+  display: inline-flex; gap: 4px; padding: 4px; border-radius: 11px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+}
+.v7-wb-tab {
+  font-family: var(--f-ui); font-size: .82rem; font-weight: 600;
+  padding: 7px 14px; border-radius: 8px; border: none;
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.v7-wb-tab:hover { color: var(--navy-deep); }
+.v7-wb-tab[aria-selected="true"] {
+  background: var(--ux-surface-1); color: var(--ux-accent-ink);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, .10);
+}
+.v7-wb-body { padding: clamp(18px, 2.8vw, 28px); }
+
+/* Hiring Manager Fit Explorer */
+.v7-fit-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr); gap: 18px; align-items: start; }
+@media (max-width: 880px) { .v7-fit-grid { grid-template-columns: 1fr; } }
+.v7-req-list { display: grid; gap: 8px; }
+.v7-req-btn {
+  text-align: left; padding: 12px 14px; border-radius: var(--ux-radius);
+  background: var(--ux-surface-2); border: 1.5px solid var(--ux-border);
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  transition: all .15s;
+}
+.v7-req-btn:hover { border-color: var(--ux-accent); background: var(--ux-surface-1); }
+.v7-req-btn[aria-pressed="true"] {
+  background: var(--ux-accent-dim); border-color: var(--ux-accent);
+  box-shadow: 0 4px 12px -6px rgba(91, 74, 228, .3);
+}
+.v7-req-btn b { display: block; font-size: .88rem; color: var(--navy-deep); }
+.v7-req-btn small { font-size: .76rem; color: var(--muted); }
+.v7-req-pill {
+  font-family: var(--f-ui); font-size: .72rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px;
+  background: var(--ux-good-dim); color: var(--ux-good); border: 1px solid var(--ux-good-border);
+  white-space: nowrap;
+}
+.v7-proof-pane {
+  padding: 20px 22px; border-radius: var(--ux-radius);
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+  display: grid; gap: 14px; min-width: 0;
+}
+.v7-proof-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .v7-proof-metrics { grid-template-columns: 1fr; } }
+.v7-proof-m {
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--ux-surface-1); border: 1px solid var(--ux-border);
+}
+.v7-proof-m b { display: block; font-family: var(--f-head); font-size: 1.15rem; color: var(--navy-deep); }
+.v7-proof-m small { font-size: .74rem; color: var(--muted); }
+
+/* SME Client Before/After Transformation & ROI Calculator */
+.v7-sme-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 20px; align-items: stretch; }
+@media (max-width: 900px) { .v7-sme-grid { grid-template-columns: 1fr; } }
+.v7-ba-card {
+  border-radius: var(--ux-radius); border: 1px solid var(--ux-border);
+  background: var(--ux-surface-2); padding: 18px; display: grid; gap: 14px;
+}
+.v7-ba-switch { display: flex; gap: 6px; }
+.v7-ba-btn {
+  flex: 1; padding: 8px 12px; border-radius: 9px;
+  border: 1px solid var(--ux-border-strong); background: var(--ux-surface-1);
+  font-family: var(--f-ui); font-size: .82rem; font-weight: 600; color: var(--muted); cursor: pointer;
+}
+.v7-ba-btn[aria-pressed="true"].is-before { background: var(--ux-bad-dim); border-color: var(--ux-bad-border); color: var(--ux-bad); }
+.v7-ba-btn[aria-pressed="true"].is-after { background: var(--ux-good-dim); border-color: var(--ux-good-border); color: var(--ux-good); }
+.v7-ba-stage {
+  border-radius: 12px; background: var(--ux-surface-1); border: 1px solid var(--ux-border);
+  padding: 16px; display: grid; gap: 10px;
+}
+.v7-ba-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; border-radius: 9px; background: var(--ux-surface-2); font-size: .84rem;
+}
+.v7-roi-card {
+  border-radius: var(--ux-radius); border: 1px solid var(--ux-border);
+  background: var(--ux-hero-grad); padding: 20px; display: grid; gap: 14px; align-content: space-between;
+}
+.v7-slider-grp { display: grid; gap: 6px; }
+.v7-slider-top { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 600; color: var(--navy-deep); }
+.v7-slider-grp input[type="range"] { width: 100%; accent-color: var(--ux-accent); cursor: pointer; }
+.v7-roi-out {
+  padding: 16px; border-radius: 12px; background: var(--ux-surface-1); border: 1px solid var(--ux-border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.v7-roi-out b { display: block; font-family: var(--f-head); font-size: 1.5rem; color: var(--ux-accent-ink); line-height: 1.1; }
+.v7-roi-out small { font-size: .75rem; color: var(--muted); }
+
+/* Learner Interactive SQL Bug-Fix Sandbox */
+.v7-sql-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 18px; }
+@media (max-width: 900px) { .v7-sql-grid { grid-template-columns: 1fr; } }
+.v7-bug-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.v7-bug-pill {
+  font-family: var(--f-ui); font-size: .8rem; font-weight: 600;
+  padding: 6px 12px; border-radius: 8px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border-strong); color: var(--muted); cursor: pointer;
+}
+.v7-bug-pill[aria-pressed="true"] { background: var(--ux-accent); color: #FFFFFF; border-color: var(--ux-accent); }
+.v7-sql-code {
+  background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 14px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; line-height: 1.58;
+  overflow-x: auto; border: 1px solid var(--ux-border);
+}
+.v7-sql-result {
+  border-radius: 12px; background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+  padding: 16px; display: grid; gap: 12px; align-content: start;
+}
+
+/* ---------- 3. Interactive Modern Data Stack Lineage Visualizer (Batch 15) ---------- */
+.v7-lineage {
+  border-radius: var(--ux-radius-lg); background: var(--ux-surface-1);
+  border: 1px solid var(--ux-border); box-shadow: var(--ux-shadow-sm);
+  padding: clamp(20px, 2.8vw, 28px); display: grid; gap: 18px;
+}
+.v7-lineage-track {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+  position: relative;
+}
+@media (max-width: 920px) { .v7-lineage-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .v7-lineage-track { grid-template-columns: 1fr; } }
+.v7-stage-node {
+  text-align: left; padding: 14px; border-radius: var(--ux-radius);
+  background: var(--ux-surface-2); border: 1.5px solid var(--ux-border);
+  cursor: pointer; display: grid; gap: 6px; transition: all .16s; position: relative;
+}
+.v7-stage-node:hover { border-color: var(--ux-accent); background: var(--ux-surface-1); transform: translateY(-2px); }
+.v7-stage-node[aria-pressed="true"] {
+  background: var(--ux-accent-dim); border-color: var(--ux-accent);
+  box-shadow: 0 6px 16px -8px rgba(91, 74, 228, .35);
+}
+.v7-stage-step { font-family: var(--f-ui); font-size: .7rem; font-weight: 700; color: var(--ux-accent-ink); text-transform: uppercase; letter-spacing: .05em; }
+.v7-stage-node b { font-size: .92rem; color: var(--navy-deep); }
+.v7-stage-node small { font-size: .76rem; color: var(--muted); }
+.v7-lineage-detail {
+  padding: 16px 20px; border-radius: var(--ux-radius);
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: center;
+}
+@media (max-width: 760px) { .v7-lineage-detail { grid-template-columns: 1fr; } }
+
+/* ---------- 4. Case-Study Quick-View Sheet Modal (Batch 16) ---------- */
+.v7-modal-backdrop {
+  position: fixed; inset: 0; z-index: 135;
+  background: rgba(15, 23, 42, .48);
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.v7-modal-backdrop.open { display: flex; }
+.v7-modal {
+  width: min(680px, 100%); max-height: 88vh; overflow-y: auto;
+  background: var(--ux-surface-1); border: 1px solid var(--ux-border-strong);
+  border-radius: var(--ux-radius-lg); box-shadow: var(--ux-shadow-lg);
+  padding: 24px; display: grid; gap: 16px;
+}
+
+/* ---------- 5. Volve Studio v2.0 Modules (Batch 17–18) ---------- */
+.v7-volve-sim {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px;
+  margin-bottom: 22px;
+}
+@media (max-width: 920px) { .v7-volve-sim { grid-template-columns: 1fr; } }
+.v7-sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .v7-sim-kpis { grid-template-columns: 1fr; } }
+.v7-sim-kpi {
+  padding: 12px 14px; border-radius: 12px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+}
+.v7-sim-kpi b { display: block; font-family: var(--f-head); font-size: 1.35rem; color: var(--ux-accent-ink); }
+.v7-sim-kpi small { font-size: .74rem; color: var(--muted); }
+
+/* Live 5-Gate Data Quality Scorecard */
+.v7-dq-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 1020px) { .v7-dq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .v7-dq-grid { grid-template-columns: 1fr; } }
+.v7-dq-gate {
+  padding: 12px 14px; border-radius: 12px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-good-border);
+  display: grid; gap: 4px;
+}
+.v7-dq-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .75rem; font-weight: 700; color: var(--ux-good); }
+.v7-dq-gate b { font-size: .84rem; color: var(--navy-deep); }
+.v7-dq-gate small { font-size: .74rem; color: var(--muted); }
+
+/* Head-to-Head Well Comparator */
+.v7-cmp-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.v7-cmp-controls select {
+  padding: 6px 12px; border-radius: 8px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border-strong);
+  color: var(--navy-deep); font-weight: 600; font-size: .84rem;
+}
+.v7-cmp-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.v7-cmp-table th, .v7-cmp-table td { padding: 9px 12px; border-bottom: 1px solid var(--ux-border); text-align: left; }
+.v7-cmp-table th { font-size: .74rem; text-transform: uppercase; color: var(--faint); background: var(--ux-surface-2); }
+.v7-cmp-win { color: var(--ux-good); font-weight: 700; }
+
+/* Services Feature Comparison Matrix (Batch 19) */
+.v7-pkg-table-wrap { overflow-x: auto; border-radius: var(--ux-radius-lg); border: 1px solid var(--ux-border); background: var(--ux-surface-1); box-shadow: var(--ux-shadow-sm); }
+.v7-pkg-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.v7-pkg-table th, .v7-pkg-table td { padding: 12px 16px; border-bottom: 1px solid var(--ux-border); text-align: left; }
+.v7-pkg-table th { background: var(--ux-surface-2); font-family: var(--f-head); font-size: .84rem; color: var(--navy-deep); }
+.v7-pkg-table td.cen, .v7-pkg-table th.cen { text-align: center; }
+.v7-chk-yes { color: var(--ux-good); font-weight: 700; }
+.v7-chk-no { color: var(--faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  .v7-reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 760px) {
+  .v7-wb-head { padding: 14px 16px; }
+  .v7-wb-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v7-wb-tab { padding: 7px 4px; font-size: .74rem; text-align: center; }
+  .v7-wb-body { padding: 14px; }
+  .v7-roi-out { grid-template-columns: 1fr; }
+}

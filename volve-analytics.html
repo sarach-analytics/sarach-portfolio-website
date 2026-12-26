@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"light");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volve Field Oil &amp; Gas Data Mart — Sarach Sriklab</title>
+  <meta name="title-en" content="Volve Field Oil &amp; Gas Data Mart — Sarach Sriklab">
+  <meta name="title-th" content="แล็บ Oil &amp; Gas Data Mart (Volve Field) — สารัช ศรีกลับ">
+  <meta name="description" content="Interactive Upstream Oil &amp; Gas Well Production Data Mart modeled on Equinor Volve Field: BigQuery Star Schema, SCD Type 2, Decline Curve, Water Cut %, GOR, and Data Quality assertions.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%23F0B93E' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E">
+  <script>try{if(localStorage.getItem('nb-lang')==='"th"'){document.documentElement.classList.add('th');document.documentElement.lang='th'}}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/nb/nb.css">
+  <link rel="stylesheet" href="assets/nb/ux100.css">
+  <link rel="stylesheet" href="assets/nb/v7.css">
+</head>
+<body>
+<div id="nb-header" data-page="volve"></div>
+
+<main id="main">
+  <section class="volve-head">
+    <div class="wrap wide">
+      <div class="ux-badge-row">
+        <span class="ux-badge gold"><span class="en">Personal Work · Interactive Enterprise Showcase</span><span class="th">งานส่วนตัว · เคสอินเทอร์แอกทีฟระดับองค์กร</span></span>
+        <span class="ux-badge blue">Upstream E&amp;P · North Sea</span>
+        <span class="ux-badge good">Google BigQuery · Star Schema · Dataform · Power BI</span>
+      </div>
+      <div class="volve-head-grid">
+        <h1 style="font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.05"><span class="en">Volve Field: Upstream Oil &amp; Gas Data Mart.</span><span class="th">Volve Field: Data Mart วิเคราะห์หลุมผลิต Oil &amp; Gas</span></h1>
+        <div>
+          <p class="lead" style="font-size:1.02rem"><span class="en">End-to-end E&amp;P analytics showcase modeled on Equinor's public Volve Field (5 producer wells, 2008–2016). Filter wells, inspect decline curves &amp; water-cut escalation, explore the BigQuery Star Schema ERD, and query Echo.</span><span class="th">เคสตัวอย่างงาน Analytics Engineering จำลองจากแหล่งเปิด Equinor Volve Field (5 หลุมผลิต ปี 2008–2016) กรองหลุมผลิต ดูกราฟ Decline Curve และ Water Cut ตรวจ Star Schema บน BigQuery และถาม Echo ได้ทันที</span></p>
+          <p class="small muted" style="margin-top:6px;font-size:.82rem"><span class="en">Representative telemetry modeled on Equinor Volve public field history (~63.1 MMSTB total recovery).</span><span class="th">ตัวเลขจำลองอ้างอิงโครงสร้างและแนวโน้มจริงของแหล่งเปิด Equinor Volve Field (~63.1 MMSTB)</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Interactive Production & Water Cut Control Deck ===== -->
+  <section class="section" style="padding-top:0;padding-bottom:44px">
+    <div class="wrap wide">
+      <div class="volve-controls" aria-label="Well and phase filters">
+        <div class="volve-wells" id="volve-well-btns" role="group" aria-label="Select well"></div>
+        <div class="volve-year-wrap">
+          <label for="volve-phase"><span class="en">Field Phase:</span><span class="th">ช่วงอายุแหล่ง:</span></label>
+          <select id="volve-phase">
+            <option value="all" data-en="Full Life (2008–2016)" data-th="ตลอดอายุแหล่ง (2008–2016)">Full Life (2008–2016)</option>
+            <option value="ramp" data-en="Ramp-Up &amp; Plateau (2008–2011)" data-th="ช่วงเร่งผลิตและจุดสูงสุด (2008–2011)">Ramp-Up &amp; Plateau (2008–2011)</option>
+            <option value="decline" data-en="Mature Decline (2012–2016)" data-th="ช่วงถดถอยและน้ำปนสูง (2012–2016)">Mature Decline (2012–2016)</option>
+          </select>
+          <button type="button" class="ux-copy-btn" id="volve-export-csv" style="padding:6px 11px"><span class="en">Export CSV</span><span class="th">ดาวน์โหลด CSV</span></button>
+        </div>
+      </div>
+
+      <!-- 6 E&P KPI Cards -->
+      <div class="volve-kpi-grid" id="volve-kpis" aria-live="polite"></div>
+
+      <!-- Dual-Axis Decline Curve + Well Comparison -->
+      <div class="volve-charts-grid">
+        <div class="volve-card">
+          <div class="volve-card-head">
+            <div>
+              <h3><span class="en">Oil Production Rate &amp; Water Cut Escalation</span><span class="th">อัตราผลิตน้ำมัน (BOPD) เทียบสัดส่วนน้ำปน (Water Cut %)</span></h3>
+              <p class="small muted"><span class="en">Click any year node on the chart to inspect reservoir telemetry.</span><span class="th">คลิกที่จุดแต่ละปีบนกราฟเพื่อดูค่าผลิตและหมายเหตุหลุมผลิต</span></p>
+            </div>
+            <div class="volve-legend">
+              <span><i class="volve-dot" style="background:var(--ux-chart-primary)"></i>Oil (BOPD)</span>
+              <span><i class="volve-dot" style="background:var(--ux-chart-secondary)"></i>Water Cut (%)</span>
+            </div>
+          </div>
+          <div class="volve-svg-wrap" id="volve-chart"></div>
+          <div class="volve-tooltip" id="volve-tip"></div>
+        </div>
+
+        <div class="volve-card">
+          <div class="volve-card-head">
+            <div>
+              <h3><span class="en">Well Benchmark: Cum. Oil &amp; Uptime</span><span class="th">เทียบผลงานรายหลุม: น้ำมันสะสม &amp; Uptime</span></h3>
+              <p class="small muted"><span class="en">Click any well row to isolate its curve.</span><span class="th">คลิกแถวหลุมผลิตเพื่อกรองดูกราฟของหลุมนั้น</span></p>
+            </div>
+          </div>
+          <div class="volve-bars" id="volve-bars"></div>
+        </div>
+      </div>
+
+      <!-- ===== v8.0 Deferred Production & Cash-Flow Acceleration Simulator + Head-to-Head Well Comparator ===== -->
+      <div class="v7-volve-sim">
+        <div class="volve-card">
+          <div class="volve-card-head">
+            <div>
+              <span class="ux-badge gold" style="margin-bottom:6px"><span class="en">Operations Sensitivity Model</span><span class="th">แบบจำลองความอ่อนไหวด้านปฏิบัติการ</span></span>
+              <h3><span class="en">Deferred Production &amp; Revenue Acceleration</span><span class="th">จำลองการลด Deferred Production และเร่งรายได้รวม</span></h3>
+            </div>
+          </div>
+          <div style="display:grid;gap:12px;margin-bottom:14px">
+            <div class="v7-slider-grp">
+              <div class="v7-slider-top"><span><span class="en">Target Well Uptime SLA</span><span class="th">เป้าหมาย Well Uptime SLA</span></span><span id="v7-sim-up-lbl">95.0%</span></div>
+              <input type="range" id="v7-sim-up" min="90" max="98" step="0.5" value="95">
+            </div>
+            <div class="v7-slider-grp">
+              <div class="v7-slider-top"><span><span class="en">Brent Oil Price Assumption</span><span class="th">สมมติฐานราคาน้ำมัน Brent</span></span><span id="v7-sim-oil-lbl">$75 / bbl</span></div>
+              <input type="range" id="v7-sim-oil" min="55" max="105" step="5" value="75">
+            </div>
+          </div>
+          <div class="v7-sim-kpis" id="v7-sim-out" aria-live="polite"></div>
+          <p class="small muted" style="margin-top:10px;font-size:.76rem"><span class="en">Engineering note: Illustrative gross revenue before royalty, tax, and OPEX. Closing unplanned downtime reduces deferred production and accelerates annual revenue/NPV; it does not increase ultimate recoverable reserves (EUR).</span><span class="th">หมายเหตุวิศวกรรม: ตัวเลขเป็นการประมาณการรายได้รวมก่อนหักค่าภาคหลวง ภาษี และ OPEX การลด Downtime ช่วยลดปริมาณผลิตล่าช้าและเร่งรายได้/NPV ไม่ใช่การเพิ่มปริมาณสำรองปิโตรเลียมรวม (EUR)</span></p>
+        </div>
+
+        <div class="volve-card">
+          <div class="volve-card-head">
+            <div>
+              <span class="ux-badge blue" style="margin-bottom:6px"><span class="en">Head-to-Head</span><span class="th">เทียบหลุมชนหลุม</span></span>
+              <h3><span class="en">Well-to-Well Comparator</span><span class="th">เปรียบเทียบผลงานรายหลุม</span></h3>
+            </div>
+          </div>
+          <div class="v7-cmp-controls">
+            <select id="v7-cmp-a" aria-label="Well A"></select>
+            <span class="small muted">vs.</span>
+            <select id="v7-cmp-b" aria-label="Well B"></select>
+          </div>
+          <div class="erd-table-wrap"><table class="v7-cmp-table" id="v7-cmp-table"></table></div>
+        </div>
+      </div>
+
+      <!-- ===== Dataform / BigQuery Data Quality Contract (Reference Specification) ===== -->
+      <div class="volve-card" style="margin-bottom:24px">
+        <div class="volve-card-head" style="margin-bottom:4px">
+          <div>
+            <h3><span class="en">Data Quality Contract Specification (5 Pre-BI Assertions)</span><span class="th">ข้อกำหนด Data Quality Contract (5 กฎตรวจก่อนรีเฟรช BI)</span></h3>
+            <p class="small muted"><span class="en">Reference rules implemented in Dataform / dbt assertions (see SQL tab below) to prevent invalid reservoir telemetry from reaching Power BI or Spotfire.</span><span class="th">กฎตรวจคุณภาพข้อมูลที่ออกแบบไว้ใน Dataform / dbt (ดูโค้ด SQL ในแท็บด้านล่าง) เพื่อดักข้อมูลผิดปกติก่อนส่งขึ้น Power BI หรือ Spotfire</span></p>
+          </div>
+          <span class="ux-badge blue"><span class="en">Schema Specification · 5 Rules</span><span class="th">สเปกการตรวจข้อมูล · 5 กฎ</span></span>
+        </div>
+        <div class="v7-dq-grid">
+          <div class="v7-dq-gate"><div class="v7-dq-top"><span>RULE 01</span><span>Range Check</span></div><b>On-Stream Bounds</b><small>0 ≤ on_stream_hrs ≤ 24</small></div>
+          <div class="v7-dq-gate"><div class="v7-dq-top"><span>RULE 02</span><span>Physics Check</span></div><b>Non-Negative Volumes</b><small>oil, gas, water ≥ 0</small></div>
+          <div class="v7-dq-gate"><div class="v7-dq-top"><span>RULE 03</span><span>Cross-Field</span></div><b>Shut-In Zero Flow</b><small>hrs = 0 ⇒ oil ≤ 10 bbl</small></div>
+          <div class="v7-dq-gate"><div class="v7-dq-top"><span>RULE 04</span><span>Referential</span></div><b>SCD2 Key Integrity</b><small>Zero orphan well_sk</small></div>
+          <div class="v7-dq-gate"><div class="v7-dq-top"><span>RULE 05</span><span>Cost Control</span></div><b>Partition Pruning</b><small>require_partition_filter</small></div>
+        </div>
+      </div>
+
+      <!-- ===== Clickable Star Schema ERD Inspector ===== -->
+      <div id="erd" style="scroll-margin-top:90px;margin-top:34px">
+        <div class="section-head" style="margin-bottom:26px">
+          <h2 style="font-size:clamp(1.75rem,3vw,2.6rem)"><span class="en">BigQuery Star Schema &amp; Data Mart Architecture</span><span class="th">สถาปัตยกรรม Star Schema และ Data Mart บน BigQuery</span></h2>
+          <p class="lead"><span class="en">Click any table below to inspect its grain, primary/foreign keys, SCD Type 2 logic, partitioning strategy, and automated data quality checks.</span><span class="th">คลิกตารางใดก็ได้ด้านล่างเพื่อตรวจ Grain, คีย์เชื่อมความสัมพันธ์, หลักการ SCD Type 2, การแบ่ง Partition และเทสต์คุมคุณภาพข้อมูล</span></p>
+        </div>
+
+        <div class="erd-grid">
+          <div class="erd-diagram">
+            <button type="button" class="erd-node fact active" data-table="fact_daily_well_production">
+              <span class="ux-badge gold" style="width:fit-content;font-size:.68rem">FACT · PARTITIONED BY prod_date</span>
+              <b>fact_daily_well_production</b>
+              <small><span class="en">Grain: 1 row per well_sk per operating day · ~15,600 rows</span><span class="th">Grain: 1 แถวต่อหลุมต่อวันผลิต · ~15,600 แถว</span></small>
+            </button>
+            <div class="erd-dims">
+              <button type="button" class="erd-node dim" data-table="dim_well">
+                <span class="ux-badge blue" style="width:fit-content;font-size:.68rem">DIM · SCD TYPE 2</span>
+                <b>dim_well</b>
+                <small><span class="en">Wellbore metadata, status history &amp; completion</span><span class="th">ประวัติสถานะหลุมผลิต / Workover / Shut-in</span></small>
+              </button>
+              <button type="button" class="erd-node dim" data-table="dim_field">
+                <span class="ux-badge blue" style="width:fit-content;font-size:.68rem">DIM · CONFORMED</span>
+                <b>dim_field</b>
+                <small><span class="en">Block, basin, water depth, operator</span><span class="th">ข้อมูลแปลงสัมปทาน แอ่งทะเล และความลึกน้ำ</span></small>
+              </button>
+              <button type="button" class="erd-node dim" data-table="dim_date">
+                <span class="ux-badge blue" style="width:fit-content;font-size:.68rem">DIM · CALENDAR</span>
+                <b>dim_date</b>
+                <small><span class="en">Calendar, fiscal period, turnaround flag</span><span class="th">ปฏิทิน รอบบัญชี และช่วงหยุดซ่อมบำรุง</span></small>
+              </button>
+              <button type="button" class="erd-node mart" data-table="mart_well_decline_curve">
+                <span class="ux-badge good" style="width:fit-content;font-size:.68rem">GOLD MART · BI READY</span>
+                <b>mart_well_decline_curve</b>
+                <small><span class="en">Pre-aggregated BOPD, Water Cut %, GOR, Uptime</span><span class="th">ตารางสรุปพร้อมต่อ Power BI / Spotfire</span></small>
+              </button>
+            </div>
+          </div>
+
+          <div class="erd-inspector" id="erd-inspector"></div>
+        </div>
+      </div>
+
+      <!-- ===== Production Code Studio (BigQuery DDL / Dataform / Quality / DAX) ===== -->
+      <div style="margin-top:34px" class="volve-card">
+        <div class="volve-card-head">
+          <div>
+            <h3><span class="en">Production SQL, Dataform &amp; BI Governance Code</span><span class="th">ตัวอย่างโค้ด BigQuery SQL, Dataform และมาตรฐาน BI</span></h3>
+            <p class="small muted"><span class="en">Built for zero duplicated logic across BI tools (Power BI or TIBCO Spotfire read the same Gold mart).</span><span class="th">ออกแบบให้ทุกเครื่องมือ BI (ทั้ง Power BI หรือ TIBCO Spotfire) อ่านจาก Gold Mart ชุดเดียวกัน ไม่เขียนสูตรซ้ำซ้อน</span></p>
+          </div>
+          <div class="btn-row" style="margin-top:0">
+            <a class="btn small ghost" href="assets/volve-sql/volve_bigquery_dataform_pack.sql" target="_blank" rel="noopener"><i data-i="download"></i><span class="en">Inspect Raw .sql Pack</span><span class="th">เปิดดูไฟล์ .sql ฉบับเต็ม</span></a>
+            <a class="btn small ghost" href="https://github.com/sarach-analytics/seaside-hotel-dbt-sample" target="_blank" rel="noopener"><i data-i="github"></i><span class="en">Live dbt CI Repo (139 Checks) ↗</span><span class="th">ดู Repo dbt CI จริง (139 เคส) ↗</span></a>
+          </div>
+        </div>
+        <div class="ux-code-tabs" id="volve-code-tabs" role="tablist">
+          <button type="button" class="ux-code-tab" data-code="ddl" aria-selected="true">BigQuery DDL (Partition/Cluster)</button>
+          <button type="button" class="ux-code-tab" data-code="mart" aria-selected="false">Dataform / dbt Gold Mart</button>
+          <button type="button" class="ux-code-tab" data-code="dq" aria-selected="false">Data Quality Assertions</button>
+          <button type="button" class="ux-code-tab" data-code="dax" aria-selected="false">Power BI DAX (Thin Layer)</button>
+        </div>
+        <div class="ux-code-box">
+          <button type="button" class="ux-code-copy" id="volve-copy-code"><span class="en">Copy</span><span class="th">คัดลอก</span></button>
+          <pre><code id="volve-code-content"></code></pre>
+        </div>
+      </div>
+
+      <!-- ===== Ask Echo — Volve Field E&P Q&A ===== -->
+      <div style="margin-top:34px" class="volve-card">
+        <div class="volve-card-head">
+          <div>
+            <h3><span class="en">Ask Echo about Volve Field (SQL + Recommendations)</span><span class="th">ลองถาม Echo เรื่องแหล่ง Volve Field (พร้อม SQL และข้อเสนอแนะ)</span></h3>
+            <p class="small muted"><span class="en">Every answer shows the query against the Gold mart and an engineering recommendation.</span><span class="th">ทุกคำตอบแสดง SQL ที่รันบน Gold Mart พร้อมคำแนะนำเชิงปฏิบัติ</span></p>
+          </div>
+        </div>
+        <div class="volve-echo-qs" id="volve-echo-qs"></div>
+        <div class="volve-echo-ans" id="volve-echo-ans" aria-live="polite"></div>
+      </div>
+
+      <!-- ===== Human / AI Split (CONTEXT.md signature) ===== -->
+      <div style="margin-top:26px" class="volve-card">
+        <h3 style="margin-bottom:10px"><span class="en">Human vs. AI Split on this Data Mart</span><span class="th">การแบ่งหน้าที่ระหว่างคนกับ AI ในโปรเจกต์นี้</span></h3>
+        <div class="split">
+          <div><span class="who me"><span class="en">My engineering calls</span><span class="th">ส่วนที่ผมออกแบบและตัดสินใจ</span></span><span class="en">Defined the fact grain (well × operating day), isolated well status history in SCD Type 2 so historical uptime isn't overwritten by later shut-ins, set physical bounds data tests (0 ≤ water_cut ≤ 100%, on_stream_hrs ≤ 24), and enforced BigQuery date partitioning + clustering by well_id.</span><span class="th">กำหนด Grain ของ Fact Table (หลุม × วันผลิต), แยกประวัติสถานะหลุมด้วย SCD Type 2 เพื่อไม่ให้การปิดหลุมทีหลังไปทับข้อมูลเก่า, ตั้งเทสต์ขอบเขตทางกายภาพ (Water Cut 0–100%, ชั่วโมงเดินเครื่อง ≤ 24 ชม.) และกำหนด Partition/Cluster บน BigQuery</span></div>
+          <div class="ai-side"><span class="who ai"><span class="en">What AI drafted</span><span class="th">ส่วนที่ AI ช่วยร่าง</span></span><span class="en">Drafted initial DDL scaffolding, chart markup, and unit test boilerplate. I caught a classic BI pitfall in AI's first draft: averaging daily water-cut percentages instead of recomputing total_water / (total_oil + total_water) at the aggregate level.</span><span class="th">ช่วยร่างโครงสร้าง DDL, โค้ดกราฟ และโครงเทสต์เริ่มต้น แต่ตอนรีวิวผมจับจุดพลาดคลาสสิกของ AI ได้คือการนำ Water Cut % รายวันมาหาค่าเฉลี่ยตรงๆ แทนที่จะคำนวณใหม่จากผลรวมน้ำ ÷ (น้ำมัน + น้ำ)</span></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:28px">
+        <button type="button" class="btn" data-open-brief><i data-i="briefcase"></i><span class="en">Open 30s Recruiter Brief</span><span class="th">เปิดสรุป 30 วิสำหรับ Recruiter</span></button>
+        <a class="btn ghost" href="images/sarach-sriklab-resume.pdf" target="_blank" rel="noopener"><i data-i="file"></i><span class="en">Download CV (PDF)</span><span class="th">ดาวน์โหลด CV (PDF)</span></a>
+        <a class="btn ghost" href="projects.html"><span class="en">Back to all work</span><span class="th">กลับหน้าผลงานทั้งหมด</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="nb-footer"></div>
+<script src="assets/nb/nb.js"></script>
+<script src="assets/nb/ux100.js"></script>
+<script src="assets/nb/v7.js"></script>
+<script src="assets/nb/volve.js"></script>
+</body>
+</html>

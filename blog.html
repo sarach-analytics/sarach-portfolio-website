@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));</script>
+  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"light");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing: Sarach Sriklab</title>
   <meta name="title-en" content="Writing: Sarach Sriklab">
@@ -27,6 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/nb/nb.css">
+  <link rel="stylesheet" href="assets/nb/ux100.css">
 </head>
 <body>
 <div id="nb-header" data-page="writing"></div>
@@ -42,7 +43,12 @@
   <div class="wrap">
     <div class="rows">
       <div class="row flag">
-        <div class="row-kind"><b>Data engineering</b>Nov 2025</div>
+        <div class="row-kind"><b>Upstream Oil &amp; Gas</b>Dec 2026 · 6 min interactive</div>
+        <div><h2 class="h3">Volve Field: Designing an Upstream Oil &amp; Gas Data Mart on Google BigQuery</h2><p><span class="en">Interactive lab walking through Star Schema grain, SCD Type 2 well-status history, volume-weighted Water Cut %, and serving Power BI + TIBCO Spotfire from one Gold mart.</span><span class="th">แล็บอินเทอร์แอกทีฟเจาะลึกการออกแบบ Star Schema, SCD Type 2 เก็บประวัติสถานะหลุม, สูตร Water Cut % ถ่วงน้ำหนักจริง และการส่งข้อมูลให้ทั้ง Power BI และ TIBCO Spotfire จาก Gold Mart ชุดเดียว</span></p><div class="tags"><span>BigQuery</span><span>Star Schema</span><span>Dataform</span><span>Oil &amp; Gas</span></div></div>
+        <div class="row-links"><a class="btn small" href="volve-analytics.html"><span class="en">Open Lab</span><span class="th">เปิดแล็บ</span></a></div>
+      </div>
+      <div class="row">
+        <div class="row-kind"><b>Data engineering</b>Nov 2025 · 10 min read</div>
         <div><h2 class="h3">How I built a real-time stock data pipeline from scratch</h2><p><span class="en">Kafka, Airflow, MinIO, dbt and Snowflake feeding a live Power BI dashboard. Streaming and batch, step by step, with the code.</span><span class="th">Kafka, Airflow, MinIO, dbt และ Snowflake ส่งข้อมูลเข้า Power BI แบบสด ทั้ง streaming และ batch ทีละขั้น พร้อมโค้ด</span></p><div class="tags"><span>Kafka</span><span>Airflow</span><span>dbt</span><span>Snowflake</span></div></div>
         <div class="row-links"><a class="btn small" href="blog-stock-data-pipeline.html"><span class="en">Read</span><span class="th">อ่าน</span></a></div>
       </div>
@@ -64,5 +70,6 @@
 
 <div id="nb-footer"></div>
 <script src="assets/nb/nb.js"></script>
+<script src="assets/nb/ux100.js"></script>
 </body>
 </html>
