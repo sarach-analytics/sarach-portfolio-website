@@ -71,7 +71,16 @@
   box-shadow: 0 0 0 3px var(--ux-good-dim);
 }
 @media (max-width: 940px) {
-  .v8-mode-hero { grid-template-columns: 1fr; gap: 18px; }
+  .v8-mode-hero { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 760px) {
+  .v8-mode-hero { padding: 18px 16px; gap: 14px; }
+  .v8-mode-hero-main { gap: 10px; }
+  .v8-mode-hero h1 { font-size: 1.5rem !important; line-height: 1.2 !important; max-width: none !important; }
+  .v8-mode-hero .lead { font-size: .86rem !important; line-height: 1.48 !important; margin-top: 2px !important; }
+  .v8-mode-hero .btn-row { margin-top: 4px !important; gap: 8px; }
+  .v8-mode-hero .btn-row .btn { padding: 9px 12px; font-size: .8rem; }
+  .v8-roadmap { padding: 14px; gap: 10px; }
 }
 
 /* ---------- 1. Pastel Icon Containers & Micro-Sparklines (Batch 11) ---------- */
@@ -207,6 +216,8 @@
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 9px 12px; border-radius: 9px; background: var(--ux-surface-2); font-size: .84rem;
 }
+.v7-ba-row > div { min-width: 0; flex: 1; }
+.v7-ba-row .ux-badge { white-space: nowrap; flex: none; }
 .v7-roi-card {
   border-radius: var(--ux-radius); border: 1px solid var(--ux-border);
   background: var(--ux-hero-grad); padding: 20px; display: grid; gap: 14px; align-content: space-between;
@@ -218,6 +229,7 @@
   padding: 16px; border-radius: 12px; background: var(--ux-surface-1); border: 1px solid var(--ux-border);
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
 }
+@media (max-width: 350px) { .v7-roi-out { grid-template-columns: 1fr; } }
 .v7-roi-out b { display: block; font-family: var(--f-head); font-size: 1.5rem; color: var(--ux-accent-ink); line-height: 1.1; }
 .v7-roi-out small { font-size: .75rem; color: var(--muted); }
 

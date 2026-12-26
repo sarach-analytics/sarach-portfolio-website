@@ -538,9 +538,9 @@ html.th .hero-hm h1 { font-size: clamp(1.85rem, 3vw, 2.55rem); line-height: 1.28
   background: var(--ux-accent); color: #FFFFFF; border-color: var(--ux-accent); font-weight: 600;
   box-shadow: 0 2px 8px -2px rgba(91, 74, 228, .4);
 }
-.volve-year-wrap { display: flex; align-items: center; gap: 10px; font-family: var(--f-ui); font-size: .82rem; color: var(--muted); }
+.volve-year-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-family: var(--f-ui); font-size: .82rem; color: var(--muted); max-width: 100%; }
 .volve-year-wrap select {
-  padding: 6px 12px; border-radius: 8px;
+  padding: 6px 12px; border-radius: 8px; max-width: 100%; min-width: 0; flex: 1 1 165px;
   background: var(--ux-surface-2); border: 1px solid var(--ux-border-strong); color: var(--navy-deep); font-weight: 500;
 }
 
@@ -766,7 +766,7 @@ html.th .hero-hm h1 { font-size: clamp(1.85rem, 3vw, 2.55rem); line-height: 1.28
 
 .ux-mobile-dock {
   display: none;
-  position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 80;
+  position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 80;
   padding: 6px; border-radius: 14px;
   background: var(--glass);
   backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
@@ -786,11 +786,39 @@ html.th .hero-hm h1 { font-size: clamp(1.85rem, 3vw, 2.55rem); line-height: 1.28
   .hero-hm .hero-copy { display: flex; }
   .hero-hm .hero-copy > * { order: initial !important; }
   .hero-hm .ledger { order: initial !important; margin-top: 0; }
+  /* Fix mobile #story: remove sticky dot-canvas overlay that bled over pills and locked 55% of viewport */
+  .home #field.data-field,
+  .story-stage,
+  .hero-stage { display: none !important; }
+  .story-steps { padding-bottom: 16px !important; }
+  .step, .step:first-child { min-height: 0 !important; padding: 0 !important; margin-bottom: 16px !important; opacity: 1 !important; }
+  .step-card {
+    background: var(--ux-surface-1) !important;
+    border: 1px solid var(--ux-border) !important;
+    border-radius: var(--ux-radius-lg) !important;
+    padding: 20px 18px !important;
+    box-shadow: var(--ux-shadow-sm) !important;
+  }
+  .ux-story-nav {
+    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none;
+  }
+  .ux-story-nav::-webkit-scrollbar { display: none; }
+  .ux-story-pill { white-space: nowrap; flex: none; }
+  /* Crisp elevated mobile dropdown nav in both Light & Dark themes */
+  .nav {
+    background: var(--ux-surface-1) !important;
+    border-bottom: 1px solid var(--ux-border-strong) !important;
+    box-shadow: var(--ux-shadow-lg);
+    z-index: 90;
+  }
+  .nav a { color: var(--navy-deep); font-weight: 500; }
 }
 @media (max-width: 760px) {
-  body { padding-bottom: 76px; }
+  body { padding-bottom: 92px; }
   .ux-mobile-dock { display: grid; }
-  .ux-top-btn { bottom: 78px; right: 14px; }
+  /* Hide floating back-to-top button on phones so it never overlaps card text above the dock */
+  .ux-top-btn { display: none !important; }
   .consent { bottom: 78px; }
   .ux-audience-bar { padding: 6px 8px; margin-bottom: 10px; gap: 6px; }
   .ux-audience-label, .ux-audience-meta { display: none !important; }
@@ -814,9 +842,17 @@ html.th .hero-hm h1 { font-size: clamp(1.85rem, 3vw, 2.55rem); line-height: 1.28
   .ux-mini-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .ux-mini-kpi { padding: 8px 6px; }
   .ux-mini-kpi b { font-size: .96rem; }
-  .volve-controls { padding: 12px 14px; }
+  .volve-controls { padding: 12px 14px; gap: 10px; }
+  .volve-year-wrap { width: 100%; }
   .volve-card { padding: 16px; }
   .rows { padding: 4px 16px; }
+}
+@media (max-width: 600px) {
+  .wordmark span { display: inline !important; font-size: .9rem; white-space: nowrap; }
+}
+@media (max-width: 350px) {
+  .wordmark span { display: none !important; }
+  .ux-mobile-dock a, .ux-mobile-dock button { font-size: .66rem; padding: 7px 2px; }
 }
 
 html, body { max-width: 100%; overflow-x: clip; }

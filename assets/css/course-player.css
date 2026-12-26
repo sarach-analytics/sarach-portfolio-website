@@ -1090,3 +1090,32 @@ body.thai-lang .lesson-feedback-section {
         justify-content: center;
     }
 }
+
+@media (max-width: 600px) {
+    .topbar-lesson-title {
+        font-size: 14px;
+        gap: 6px;
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+    }
+    .lesson-number {
+        white-space: nowrap;
+        flex: none;
+    }
+    .lesson-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .lesson-text-content .video-callout,
+    .lesson-text-content .info-box,
+    .lesson-text-content [style*="padding: 25px"],
+    .lesson-text-content [style*="padding: 30px"] {
+        padding: 16px 14px !important;
+    }
+    .lesson-text-content iframe {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
