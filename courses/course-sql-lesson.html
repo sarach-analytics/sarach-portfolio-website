@@ -7,7 +7,10 @@
 	<meta name="description" content="Learn SQL from scratch - Introduction lesson">
 
 	<!-- Favicon -->
-	<link rel="icon" type="image/png" href="../images/logo2.png">
+	<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+	<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon-nb.png">
+	<meta name="theme-color" content="#5B4AE4">
 
 	<!-- Thai Font Support -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +22,7 @@
 	<script src="https://kit.fontawesome.com/949a4627d3.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="../assets/css/northbear-theme.css">
 </head>
-<body class="course-player-page hide-lang-switcher">
+<body class="course-player-page">
 
 <!-- Course Player Container -->
 <div class="course-player-container">
@@ -27,8 +30,9 @@
 	<!-- Sidebar Navigation -->
 	<aside class="course-sidebar" id="courseSidebar">
 		<div class="sidebar-header">
-			<a href="../index.html" class="sidebar-logo">
-				<img src="../images/logo.png" alt="Logo">
+			<a href="../index.html" class="sidebar-logo" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#F8FAFC;font-weight:700;font-size:1rem;letter-spacing:-0.01em">
+				<img src="../images/favicon.svg" alt="Sarach Sriklab" style="width:30px;height:30px;border-radius:8px;display:block">
+				<span>Sarach Sriklab</span>
 			</a>
 			<button class="sidebar-toggle" onclick="toggleSidebar()">
 				<i class="fa-solid fa-bars"></i>
@@ -221,7 +225,8 @@
 				<span class="lesson-number">Lesson 1:</span>
 				<span class="lesson-title" data-en="Course Introduction & Welcome" data-th="แนะนำคอร์สและต้อนรับ">Course Introduction & Welcome</span>
 			</div>
-			<div class="topbar-actions">
+			<div class="topbar-actions" style="display:flex;align-items:center;gap:8px">
+				<a href="../courses.html" class="language-switcher-btn" style="text-decoration:none" data-en="All Courses" data-th="คอร์สทั้งหมด">All Courses</a>
 				<button class="language-switcher-btn" onclick="toggleLanguage()">
 					<span class="lang-text">TH</span>
 					<i class="fa-solid fa-globe"></i>
@@ -5228,6 +5233,18 @@ function initializeFeedbackForm() {
     }
 }
 
+</script>
+<script>
+(function(){
+  try{
+    var p = new URLSearchParams(location.search);
+    var wantTh = p.get('lang') === 'th' || (!p.has('lang') && JSON.parse(localStorage.getItem('nb-lang') || 'null') === 'th');
+    if(wantTh && typeof toggleLanguage === 'function'){
+      var cur = document.documentElement.lang || 'en';
+      if(cur !== 'th') toggleLanguage();
+    }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>

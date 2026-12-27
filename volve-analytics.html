@@ -8,7 +8,10 @@
   <meta name="title-en" content="Volve Field Oil &amp; Gas Data Mart — Sarach Sriklab">
   <meta name="title-th" content="แล็บ Oil &amp; Gas Data Mart (Volve Field) — สารัช ศรีกลับ">
   <meta name="description" content="Interactive Upstream Oil &amp; Gas Well Production Data Mart modeled on Equinor Volve Field: BigQuery Star Schema, SCD Type 2, Decline Curve, Water Cut %, GOR, and Data Quality assertions.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%23F0B93E' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon-nb.png">
+  <meta name="theme-color" content="#5B4AE4">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <script>try{if(localStorage.getItem('nb-lang')==='"th"'){document.documentElement.classList.add('th');document.documentElement.lang='th'}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,8 +88,15 @@
         </div>
       </div>
 
+      <!-- ===== Deep-Dive Studio Tabs (cuts 12.6 mobile screens down to ~5.5 screens) ===== -->
+      <div class="ux-subtabs" id="volve-tabs" role="tablist" aria-label="Volve studio modules" style="margin-top:26px">
+        <button type="button" class="ux-subtab" role="tab" data-volve-tab="sim" aria-selected="true"><span class="en">Simulator &amp; Well Compare</span><span class="th">จำลอง Uptime &amp; เทียบหลุม</span></button>
+        <button type="button" class="ux-subtab" role="tab" data-volve-tab="erd" aria-selected="false"><span class="en">BigQuery Star Schema &amp; DQ</span><span class="th">Star Schema &amp; กฎคุณภาพข้อมูล</span></button>
+        <button type="button" class="ux-subtab" role="tab" data-volve-tab="code" aria-selected="false"><span class="en">SQL/DAX Studio &amp; Echo AI</span><span class="th">โค้ด SQL/DAX &amp; ถาม Echo AI</span></button>
+      </div>
+
       <!-- ===== v8.0 Deferred Production & Cash-Flow Acceleration Simulator + Head-to-Head Well Comparator ===== -->
-      <div class="v7-volve-sim">
+      <div class="v7-volve-sim" data-volve-panel="sim">
         <div class="volve-card">
           <div class="volve-card-head">
             <div>
@@ -125,6 +135,7 @@
       </div>
 
       <!-- ===== Dataform / BigQuery Data Quality Contract (Reference Specification) ===== -->
+      <div data-volve-panel="erd" hidden>
       <div class="volve-card" style="margin-bottom:24px">
         <div class="volve-card-head" style="margin-bottom:4px">
           <div>
@@ -185,7 +196,9 @@
       </div>
 
       <!-- ===== Production Code Studio (BigQuery DDL / Dataform / Quality / DAX) ===== -->
-      <div style="margin-top:34px" class="volve-card">
+      </div>
+      <div data-volve-panel="code" hidden>
+      <div style="margin-top:8px" class="volve-card">
         <div class="volve-card-head">
           <div>
             <h3><span class="en">Production SQL, Dataform &amp; BI Governance Code</span><span class="th">ตัวอย่างโค้ด BigQuery SQL, Dataform และมาตรฐาน BI</span></h3>
@@ -229,6 +242,8 @@
         </div>
       </div>
 
+      </div>
+
       <div class="btn-row" style="margin-top:28px">
         <button type="button" class="btn" data-open-brief><i data-i="briefcase"></i><span class="en">Open 30s Recruiter Brief</span><span class="th">เปิดสรุป 30 วิสำหรับ Recruiter</span></button>
         <a class="btn ghost" href="images/sarach-sriklab-resume.pdf" target="_blank" rel="noopener"><i data-i="file"></i><span class="en">Download CV (PDF)</span><span class="th">ดาวน์โหลด CV (PDF)</span></a>
@@ -243,5 +258,34 @@
 <script src="assets/nb/ux100.js"></script>
 <script src="assets/nb/v7.js"></script>
 <script src="assets/nb/volve.js"></script>
+<script>
+(function(){
+  var ids=['sim','erd','code'];
+  function show(id){
+    if(ids.indexOf(id)<0) id='sim';
+    document.querySelectorAll('[data-volve-panel]').forEach(function(p){
+      p.hidden=(p.getAttribute('data-volve-panel')!==id);
+    });
+    document.querySelectorAll('[data-volve-tab]').forEach(function(b){
+      b.setAttribute('aria-selected', String(b.getAttribute('data-volve-tab')===id));
+    });
+  }
+  var bar=document.getElementById('volve-tabs');
+  if(bar){
+    bar.addEventListener('click',function(e){
+      var b=e.target.closest('[data-volve-tab]');
+      if(!b) return;
+      show(b.getAttribute('data-volve-tab'));
+    });
+  }
+  function fromHash(){
+    var h=location.hash.replace('#','');
+    if(h==='erd') show('erd');
+    else if(h==='code') show('code');
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>

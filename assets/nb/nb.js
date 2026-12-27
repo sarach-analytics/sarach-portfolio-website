@@ -54,8 +54,32 @@
     });
   }
 
-  /* little Great Bear mark for the wordmark */
-  var MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><g style="fill:var(--navy-deep)"><circle cx="4" cy="22" r="1.8"/><circle cx="9" cy="20" r="1.8"/><circle cx="13.5" cy="21.5" r="1.8"/><circle cx="17" cy="24" r="1.8"/><circle cx="17.5" cy="29" r="1.8"/><circle cx="24" cy="29.5" r="1.8"/><circle cx="25" cy="23.5" r="1.8"/></g><g style="stroke:var(--navy-deep)" stroke-width="1" fill="none" opacity=".55"><path d="M4 22 9 20 13.5 21.5 17 24 17.5 29 24 29.5 25 23.5 17 24"/></g><path d="M25 23.5 27 6" style="stroke:var(--gold)" stroke-width="1" stroke-dasharray="1.5 2"/><polygon style="fill:var(--gold)" points="27 1 28.2 4.3 31.6 4.4 28.9 6.5 29.9 9.8 27 7.8 24.1 9.8 25.1 6.5 22.4 4.4 25.8 4.3"/></svg>';
+  /* Abstract NorthBear Profile + Polaris North Star (Concept B) */
+  function markSvg(id) {
+    var gid = 'nb-mark-' + (id || 'h');
+    var sid = 'nb-shade-' + (id || 'h');
+    var cid = 'nb-clip-' + (id || 'h');
+    return '<svg class="nb-brand-mark" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="' + gid + '" x1="10%" y1="6%" x2="92%" y2="96%">' +
+          '<stop offset="0%" stop-color="#5B4AE4"/><stop offset="52%" stop-color="#6950F0"/><stop offset="100%" stop-color="#7B56F5"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + sid + '" x1="25%" y1="45%" x2="72%" y2="96%">' +
+          '<stop offset="0%" stop-color="#D7D0FF"/><stop offset="100%" stop-color="#B9AEFA"/>' +
+        '</linearGradient>' +
+        '<clipPath id="' + cid + '"><rect x="2" y="2" width="60" height="60" rx="16"/></clipPath>' +
+      '</defs>' +
+      '<rect x="2" y="2" width="60" height="60" rx="16" fill="url(#' + gid + ')"/>' +
+      '<rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>' +
+      '<g clip-path="url(#' + cid + ')">' +
+        '<path d="M47.5 10.2 C48.0 15.0 49.0 16.0 53.8 16.5 C49.0 17.0 48.0 18.0 47.5 22.8 C47.0 18.0 46.0 17.0 41.2 16.5 C46.0 16.0 47.0 15.0 47.5 10.2 Z" fill="#FFFFFF"/>' +
+        '<path d="M-2 64 L-2 41.5 C3.5 34.5 10.5 30.2 17.2 28.4 C16.8 25.4 18.6 23.0 21.6 23.2 C23.5 23.3 24.8 24.4 25.4 25.8 C28.8 25.4 32.5 26.2 35.8 27.6 C39.2 29.0 42.4 29.2 44.5 29.8 C46.4 30.4 47.0 32.0 46.2 33.8 C45.3 36.0 43.0 38.4 39.2 40.0 C34.2 42.1 29.6 45.2 26.8 50.4 C24.9 54.0 23.9 58.6 23.6 64 Z" fill="#FFFFFF"/>' +
+        '<path d="M12.5 64 C13.6 54.5 18.2 46.5 26.2 42.2 C31.5 39.4 36.2 38.4 39.8 39.6 C34.6 42.0 29.8 45.2 26.8 50.4 C24.9 54.0 23.9 58.6 23.6 64 Z" fill="url(#' + sid + ')"/>' +
+        '<path d="M27.8 64 C28.2 58.2 29.9 53.0 32.8 49.2 C34.5 53.8 37.8 58.8 42.2 64 Z" fill="#FFFFFF"/>' +
+        '<circle cx="35.6" cy="30.6" r="1.45" fill="#5B4AE4"/>' +
+      '</g>' +
+    '</svg>';
+  }
 
   /* ---------- language ---------- */
   function lang() { return document.documentElement.classList.contains('th') ? 'th' : 'en'; }
@@ -150,12 +174,12 @@
     }).join('');
     return '<a class="skip" href="#main">Skip to content</a>' +
       '<header class="site-header"><div class="wrap header-in">' +
-      '<a class="wordmark" href="index.html" aria-label="Sarach Sriklab, home">' + MARK + '<span>Sarach Sriklab</span></a>' +
+      '<a class="wordmark" href="index.html" aria-label="Sarach Sriklab, home">' + markSvg('h') + '<span>Sarach Sriklab</span></a>' +
       '<nav class="nav" id="site-nav" aria-label="Main">' + links + '</nav>' +
       '<div class="header-tools">' +
-      '<button class="ux-kbd-btn" type="button" data-open-cmd aria-label="Quick search (Cmd+K)"><span class="kbd-text"><span class="en">Search</span><span class="th">ค้นหา</span></span><kbd>⌘K</kbd></button>' +
-      '<button class="pill-btn theme-btn" type="button" aria-label="Switch light or dark / สลับโหมดสว่างหรือมืด">' + icon('sun', 'icon-sun') + icon('moon', 'icon-moon') + '</button>' +
       '<button class="pill-btn lang-btn" type="button" aria-label="Switch language / เปลี่ยนภาษา">' + icon('globe') + '<span class="lang-label">TH</span></button>' +
+      '<button class="pill-btn theme-btn" type="button" aria-label="Switch light or dark / สลับโหมดสว่างหรือมืด">' + icon('sun', 'icon-sun') + icon('moon', 'icon-moon') + '</button>' +
+      '<a class="ux-talk-btn" href="services.html#start"><span class="en">Let\'s talk</span><span class="th">ทักคุยกัน</span>' + icon('external') + '</a>' +
       '<button class="pill-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">' + icon('menu') + '<span class="sr-only">Menu</span></button>' +
       '</div></div>' +
       '</header>';
@@ -174,7 +198,7 @@
       '<div class="btn-row"><a class="btn" href="courses/course-sql-lesson.html"><span class="en">Start Free SQL Lesson 1</span><span class="th">เริ่มเรียน SQL บทที่ 1 ฟรี</span></a>' +
       '<a class="btn ghost" href="playground.html"><span class="en">Open 4-Game Playground</span><span class="th">เปิด Playground ลองเล่น 4 เกม</span></a></div></div>' +
       '<div class="footer-grid">' +
-      '<div><a class="wordmark" href="index.html">' + MARK + '<span>Sarach Sriklab</span></a>' +
+      '<div><a class="wordmark" href="index.html">' + markSvg('f') + '<span>Sarach Sriklab</span></a>' +
       '<p class="muted small" data-only-lens="hiring" style="margin-top:12px;max-width:42ch"><span class="en">Data Analyst &amp; Analytics Engineer working alongside AI. 2+ yrs Google BigQuery &amp; GCP, Power BI Centralization (530+ hotels), dbt &amp; Star Schema. Founder of NorthBear.</span><span class="th">Data Analyst &amp; Analytics Engineer ที่ทำงานคู่กับ AI มีประสบการณ์ Google BigQuery/GCP 2+ ปี, Power BI 530+ โรงแรม, dbt และ Star Schema ผู้ก่อตั้ง NorthBear</span></p>' +
       '<p class="muted small" data-only-lens="client" hidden style="margin-top:12px;max-width:42ch"><span class="en">Helping SME owners clean messy spreadsheets, unify sales &amp; accounting numbers, and launch clear dashboards &amp; AI morning recaps. Experience across 530+ hotels.</span><span class="th">ช่วยเจ้าของธุรกิจจัดระเบียบไฟล์ Excel รวมยอดขาย-บัญชีให้ตรงกัน ทำแดชบอร์ดดูง่ายบนมือถือ และติดผู้ช่วย AI สรุปยอดทุกเช้า จากประสบการณ์วางระบบโรงแรม 530+ แห่ง</span></p>' +
       '<p class="muted small" data-only-lens="learner" hidden style="margin-top:12px;max-width:42ch"><span class="en">Founder of NorthBear — free hands-on SQL, BI, and AI analytics learning built on realistic business datasets.</span><span class="th">ผู้ก่อตั้ง NorthBear — แหล่งเรียนฟรี SQL, Dashboard และวิธีทำงานคู่กับ AI จากชุดข้อมูลธุรกิจจำลองที่เหมือนงานจริง</span></p>' +

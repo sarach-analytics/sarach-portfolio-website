@@ -19,9 +19,10 @@
   <meta property="og:image:alt" content="Sarach Sriklab, analytics engineer: I build the data models a whole company reports from. Work at Juzmatch, Minor Hotels, Predictive and DHL Supply Chain.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://sarach-analytics.github.io/sarach-portfolio-website/playground.html">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%23F0B93E' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon-nb.png">
+  <meta name="theme-color" content="#5B4AE4">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <script>try{if(localStorage.getItem('nb-lang')==='"th"'){document.documentElement.classList.add('th');document.documentElement.lang='th'}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,13 +39,13 @@
     <div class="wrap">
       <h1><span class="en">Things to try, not things to read.</span><span class="th">ของให้ลองเล่น ไม่ใช่ของให้อ่าน</span></h1>
       <p class="lead"><span class="en">Live SQL Bug-Fix Sandbox plus 4 interactive North Star tools built on the same Seaside Boutique Hotel dataset as the homepage story.</span><span class="th">ฝึกจับผิด 3 กับดัก SQL สดๆ พร้อม 4 เกมเก็บดาว North Star บนข้อมูลโรงแรมชุดเดียวกับ data story ในหน้าแรก</span></p>
-      <nav class="toy-nav" aria-label="Playground">
-        <a class="pill-btn" href="#sql-sandbox"><i data-i="database"></i><span class="en">SQL Bug Sandbox</span><span class="th">ลองจับผิด SQL</span></a>
-        <a class="pill-btn" href="#echo"><i data-i="message"></i><span class="en">Ask Echo</span><span class="th">ถาม Echo</span></a>
-        <a class="pill-btn" href="#spot"><i data-i="eye"></i><span class="en">Spot the misleading chart</span><span class="th">จับผิดกราฟ</span></a>
-        <a class="pill-btn" href="#metric"><i data-i="target"></i><span class="en">Pick the metric</span><span class="th">เลือก metric</span></a>
-        <a class="pill-btn" href="#health"><i data-i="activity"></i><span class="en">Data health check</span><span class="th">ตรวจสุขภาพข้อมูล</span></a>
-        <a class="pill-btn" href="volve-analytics.html" style="border-color:var(--ux-accent)"><i data-i="database"></i><span class="en">Oil &amp; Gas Volve Lab ↗</span><span class="th">แล็บ Oil &amp; Gas Volve ↗</span></a>
+      <nav class="ux-subtabs" id="pg-tabs" role="tablist" aria-label="Playground" style="margin-top:18px;margin-bottom:10px">
+        <button type="button" class="ux-subtab" role="tab" data-pg-tab="sql-sandbox" aria-selected="true"><i data-i="database"></i><span class="en">SQL Bug Sandbox</span><span class="th">จับผิด SQL</span></button>
+        <button type="button" class="ux-subtab" role="tab" data-pg-tab="echo" aria-selected="false"><i data-i="message"></i><span class="en">Ask Echo AI</span><span class="th">ถาม Echo AI</span></button>
+        <button type="button" class="ux-subtab" role="tab" data-pg-tab="spot" aria-selected="false"><i data-i="eye"></i><span class="en">Misleading Chart</span><span class="th">จับผิดกราฟ</span></button>
+        <button type="button" class="ux-subtab" role="tab" data-pg-tab="metric" aria-selected="false"><i data-i="target"></i><span class="en">Pick Metric</span><span class="th">เลือก KPI</span></button>
+        <button type="button" class="ux-subtab" role="tab" data-pg-tab="health" aria-selected="false"><i data-i="activity"></i><span class="en">Health Check</span><span class="th">ตรวจสุขภาพข้อมูล</span></button>
+        <a class="ux-subtab" href="volve-analytics.html" style="border-color:var(--ux-accent);color:var(--ux-accent)"><i data-i="database"></i><span class="en">Volve Lab ↗</span><span class="th">แล็บ Volve ↗</span></a>
       </nav>
       <div class="ux-constellation" id="ux-constellation" aria-live="polite"></div>
     </div>
@@ -134,5 +135,31 @@
 <script src="assets/nb/ux100.js"></script>
 <script src="assets/nb/v7.js"></script>
 <script src="assets/nb/play.js"></script>
+<script>
+(function(){
+  var ids=['sql-sandbox','echo','spot','metric','health'];
+  function show(id, push){
+    if(ids.indexOf(id)<0) id='sql-sandbox';
+    ids.forEach(function(k){
+      var sec=document.getElementById(k);
+      if(sec) sec.hidden=(k!==id);
+    });
+    document.querySelectorAll('[data-pg-tab]').forEach(function(b){
+      b.setAttribute('aria-selected', String(b.getAttribute('data-pg-tab')===id));
+    });
+    if(push) history.replaceState(null,'','#'+id);
+  }
+  var bar=document.getElementById('pg-tabs');
+  if(bar){
+    bar.addEventListener('click',function(e){
+      var b=e.target.closest('[data-pg-tab]');
+      if(!b) return;
+      show(b.getAttribute('data-pg-tab'), true);
+    });
+  }
+  window.addEventListener('hashchange',function(){ show(location.hash.replace('#',''), false); });
+  show(location.hash.replace('#','') || 'sql-sandbox', false);
+})();
+</script>
 </body>
 </html>

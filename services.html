@@ -19,9 +19,10 @@
   <meta property="og:image:alt" content="Sarach Sriklab, analytics engineer: I build the data models a whole company reports from. Work at Juzmatch, Minor Hotels, Predictive and DHL Supply Chain.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://sarach-analytics.github.io/sarach-portfolio-website/services.html">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%23F0B93E' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon-nb.png">
+  <meta name="theme-color" content="#5B4AE4">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <script>try{if(localStorage.getItem('nb-lang')==='"th"'){document.documentElement.classList.add('th');document.documentElement.lang='th'}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,19 +37,27 @@
 <main id="main">
 <section class="page-head">
   <div class="wrap">
-    <h1><span class="en">Hand me the data. Get back an answer you can act on.</span><span class="th">ส่งข้อมูลมา แล้วรับคำตอบที่ลงมือทำได้กลับไป</span></h1>
+    <h1><span class="en">Hand me the data. Get back an answer you can act on.</span><span class="th">เปลี่ยนข้อมูลที่ยุ่งเหยิง ให้เป็นคำตอบที่ตัดสินใจได้จริง</span></h1>
     <p class="lead"><span class="en">For small teams that have the data but not the time. Every job starts with the question you need answered, not the tool.</span><span class="th">สำหรับทีมเล็กที่มีข้อมูลแต่ไม่มีเวลา ทุกงานเริ่มจากคำถามที่คุณต้องการคำตอบ ไม่ใช่เริ่มจากเครื่องมือ</span></p>
-    <div class="btn-row"><a class="btn" href="#estimator"><span class="en">Estimate price in 15s</span><span class="th">ประเมินราคาใน 15 วิ</span></a><a class="btn ghost" href="tel:+66625469797"><span class="en">Call +66-62546-9797</span><span class="th">โทรคุย 15 นาที · 062-546-9797</span></a><a class="btn ghost" href="playground.html#health"><span class="en">Free data health check</span><span class="th">ตรวจสุขภาพข้อมูลฟรี</span></a></div>
+    <div class="btn-row"><a class="btn" href="#estimator"><span class="en">Estimate price in 15s</span><span class="th">ประเมินราคาใน 15 วิ</span></a><a class="btn ghost" href="tel:+66625469797"><span class="en">Call +66-62546-9797</span><span class="th">โทรคุย 15 นาที · 062-546-9797</span></a></div>
   </div>
 </section>
 
-<section class="section" id="sme-roi" style="padding-top:10px;padding-bottom:26px;scroll-margin-top:80px">
+<div class="wrap">
+  <div class="ux-subtabs" id="svc-tabs" role="tablist" aria-label="Services sections">
+    <button type="button" class="ux-subtab" role="tab" data-svc-tab="packages" aria-selected="true"><span class="en">Services &amp; Pricing</span><span class="th">แพ็กเกจและบริการ</span></button>
+    <button type="button" class="ux-subtab" role="tab" data-svc-tab="estimator" aria-selected="false"><span class="en">15s Price Estimator</span><span class="th">ประเมินราคาใน 15 วิ</span></button>
+    <button type="button" class="ux-subtab" role="tab" data-svc-tab="sme-roi" aria-selected="false"><span class="en">Before/After &amp; ROI</span><span class="th">ก่อน vs หลัง + คำนวณ ROI</span></button>
+  </div>
+</div>
+
+<section class="section" id="sme-roi" data-svc-panel="sme-roi" hidden style="padding-top:4px;padding-bottom:26px;scroll-margin-top:80px">
   <div class="wrap">
     <div data-mount-sme-roi></div>
   </div>
 </section>
 
-<section class="section" style="padding-top:10px">
+<section class="section" data-svc-panel="packages" style="padding-top:4px">
   <div class="wrap">
     <div class="rows">
       <div class="row flag">
@@ -93,7 +102,7 @@
   </div>
 </section>
 
-<section class="section" id="estimator" style="padding-top:0;scroll-margin-top:86px">
+<section class="section" id="estimator" data-svc-panel="estimator" hidden style="padding-top:4px;scroll-margin-top:86px">
   <div class="wrap">
     <div class="section-head" style="margin-bottom:26px">
       <h2><span class="en">Estimate scope &amp; timeline in 15 seconds</span><span class="th">ประเมินขอบเขตและเวลาใน 15 วินาที</span></h2>
@@ -215,5 +224,33 @@
 <script src="assets/nb/nb.js"></script>
 <script src="assets/nb/ux100.js"></script>
 <script src="assets/nb/v7.js"></script>
+<script>
+(function(){
+  var ids=['packages','estimator','sme-roi'];
+  function show(id){
+    if(ids.indexOf(id)<0) id='packages';
+    document.querySelectorAll('[data-svc-panel]').forEach(function(p){
+      p.hidden=(p.getAttribute('data-svc-panel')!==id);
+    });
+    document.querySelectorAll('[data-svc-tab]').forEach(function(b){
+      b.setAttribute('aria-selected', String(b.getAttribute('data-svc-tab')===id));
+    });
+  }
+  var bar=document.getElementById('svc-tabs');
+  if(bar){
+    bar.addEventListener('click',function(e){
+      var b=e.target.closest('[data-svc-tab]');
+      if(!b) return;
+      show(b.getAttribute('data-svc-tab'));
+    });
+  }
+  function fromHash(){
+    var h=location.hash.replace('#','');
+    if(h==='estimator'||h==='sme-roi') show(h);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>

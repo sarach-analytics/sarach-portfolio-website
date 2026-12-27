@@ -359,3 +359,228 @@
   .v7-wb-body { padding: 14px; }
   .v7-roi-out { grid-template-columns: 1fr; }
 }
+
+/* ---------- 7. Interactive Executive Hotel BI Dashboard (v9.0) ---------- */
+.hbi-head {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 16px 28px; align-items: end; margin-bottom: 20px;
+}
+.hbi-head h2 { margin: 0; font-size: clamp(1.6rem, 2.8vw, 2.35rem); line-height: 1.15; }
+@media (max-width: 900px) { .hbi-head { grid-template-columns: 1fr; gap: 10px; } }
+.hbi-shell { display: grid; gap: 16px; }
+.hbi-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px;
+  padding: 12px 16px; border-radius: var(--ux-radius);
+  background: var(--ux-surface-1); border: 1px solid var(--ux-border); box-shadow: var(--ux-shadow-sm);
+}
+.hbi-slicer-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hbi-slicer-lbl {
+  font-family: var(--f-ui); font-size: .74rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em; color: var(--faint); margin-right: 4px;
+}
+.hbi-pill {
+  font-family: var(--f-ui); font-size: .8rem; font-weight: 500;
+  padding: 6px 12px; border-radius: 8px; border: 1px solid var(--ux-border);
+  background: var(--ux-surface-2); color: var(--muted); cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.hbi-pill:hover { color: var(--navy-deep); border-color: var(--ux-accent); }
+.hbi-pill[aria-pressed="true"] {
+  background: var(--ux-accent); color: #FFFFFF; border-color: var(--ux-accent); font-weight: 600;
+  box-shadow: 0 2px 8px -2px rgba(91, 74, 228, .38);
+}
+.hbi-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .hbi-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hbi-kpi {
+  padding: 16px 18px; border-radius: var(--ux-radius);
+  background: var(--ux-surface-1); border: 1px solid var(--ux-border); box-shadow: var(--ux-shadow-sm);
+  display: grid; gap: 6px; align-content: start;
+}
+.hbi-kpi-lbl { font-family: var(--f-ui); font-size: .76rem; font-weight: 600; color: var(--muted); }
+.hbi-kpi-val { font-family: var(--f-head); font-size: clamp(1.38rem, 2.2vw, 1.75rem); font-weight: 700; color: var(--navy-deep); line-height: 1.1; }
+.hbi-kpi .ux-badge { width: fit-content; }
+.hbi-kpi-sub { font-family: var(--f-ui); font-size: .74rem; color: var(--faint); }
+.hbi-good { color: var(--ux-good) !important; }
+.hbi-bad { color: var(--ux-bad) !important; font-style: normal; font-weight: 600; }
+.hbi-accent { color: var(--ux-accent-ink); font-style: normal; font-weight: 600; }
+.hbi-up { color: var(--ux-good); font-weight: 600; }
+.hbi-down { color: var(--ux-bad); font-weight: 600; }
+
+.hbi-charts-grid, .hbi-bottom-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch;
+}
+@media (max-width: 940px) { .hbi-charts-grid, .hbi-bottom-grid { grid-template-columns: 1fr; } }
+.hbi-card { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.hbi-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.hbi-card-head h3 { font-size: 1.06rem; margin: 0; }
+.hbi-metric-tabs, .hbi-echo-tabs {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px;
+  border-radius: 9px; background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+}
+.hbi-mini-tab {
+  font-family: var(--f-ui); font-size: .75rem; font-weight: 600;
+  padding: 5px 10px; border-radius: 7px; border: none;
+  background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.hbi-mini-tab[aria-pressed="true"] {
+  background: var(--ux-surface-1); color: var(--ux-accent-ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+}
+.hbi-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hbi-bar-hit { cursor: pointer; }
+.hbi-callout {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+  font-family: var(--f-ui); font-size: .8rem; color: var(--ink);
+}
+.hbi-dim-list { display: grid; gap: 8px; }
+.hbi-dim-row {
+  width: 100%; text-align: left; padding: 9px 11px; border-radius: 10px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border); cursor: pointer;
+  display: grid; gap: 6px; transition: border-color .15s, background .15s;
+}
+.hbi-dim-row:hover, .hbi-dim-row.active { border-color: var(--ux-accent); background: var(--ux-accent-dim); }
+.hbi-dim-top {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px;
+  font-family: var(--f-ui); font-size: .82rem; color: var(--navy-deep);
+}
+.hbi-dim-top small { font-weight: 400; font-size: .74rem; }
+.hbi-bar-track {
+  width: 100%; height: 9px; border-radius: 999px; background: var(--ux-surface-3);
+  display: flex; overflow: hidden;
+}
+.hbi-bar-net { background: var(--ux-accent); height: 100%; transition: width .2s; }
+.hbi-bar-comm { background: var(--ux-bad); height: 100%; transition: width .2s; }
+.hbi-legend-inline {
+  display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px;
+  font-family: var(--f-ui); font-size: .75rem; color: var(--muted);
+}
+.hbi-legend-inline span { display: inline-flex; align-items: center; gap: 6px; }
+.hbi-dot-net, .hbi-dot-comm, .hbi-dot-occ, .hbi-dot-ly, .hbi-dot-blue { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.hbi-dot-net { background: var(--ux-accent); }
+.hbi-dot-comm { background: var(--ux-bad); }
+.hbi-dot-occ { background: var(--ux-good); }
+.hbi-dot-ly { background: var(--ux-amber); }
+.hbi-dot-blue { background: var(--ux-blue); }
+.hbi-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hbi-spark { width: 72px; height: 22px; flex: none; overflow: visible; }
+.hbi-active-filter {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 14px; border-radius: 10px;
+  background: var(--ux-accent-dim); border: 1px solid color-mix(in srgb, var(--ux-accent) 28%, transparent);
+  font-family: var(--f-ui); font-size: .82rem; color: var(--ux-accent-ink);
+}
+.hbi-heat-table { width: 100%; border-collapse: separate; border-spacing: 3px; font-family: var(--f-ui); font-size: .74rem; }
+.hbi-heat-table th { font-weight: 600; color: var(--muted); padding: 4px 3px; text-align: center; }
+.hbi-heat-table th:first-child, .hbi-heat-table td:first-child { text-align: left; padding-right: 6px; white-space: nowrap; }
+.hbi-heat-table td { text-align: center; padding: 7px 4px; border-radius: 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hbi-opt-stack {
+  width: 100%; height: 14px; border-radius: 999px; background: var(--ux-surface-3);
+  display: flex; overflow: hidden; margin-top: 6px;
+}
+.hbi-opt-stack span { height: 100%; transition: width .2s; }
+.hbi-sim-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+@media (max-width: 580px) { .hbi-sim-kpis { grid-template-columns: 1fr; } }
+.hbi-code {
+  margin: 0 0 10px; padding: 12px 14px; border-radius: 10px;
+  background: #0F172A; color: #E2E8F0; border: 1px solid var(--ux-border);
+  overflow-x: auto; font-size: .76rem; line-height: 1.5;
+}
+.hbi-echo-body { display: grid; gap: 8px; min-width: 0; }
+.hbi-echo-body .data-table { width: 100%; font-size: .8rem; }
+
+/* v10.0 HTML-Native Interactions: Glass Tooltips, Range Picker, 365d Calendar, SQL Runner & Goal-Seek */
+.hbi-chart-stage { position: relative; min-width: 0; }
+.hbi-float-tip {
+  position: absolute; pointer-events: none; z-index: 15;
+  background: color-mix(in srgb, var(--ux-surface-1) 94%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--ux-border-strong); border-radius: 10px;
+  padding: 8px 11px; box-shadow: 0 10px 28px -6px rgba(15, 23, 42, .22);
+  font-family: var(--f-ui); font-size: .76rem; line-height: 1.48;
+  color: var(--navy-deep); max-width: 256px; white-space: normal;
+}
+.hbi-bar-hit:hover rect:first-child,
+.hbi-wf-hit:hover rect:first-child { filter: brightness(1.08); }
+.hbi-quad-hit circle { transition: transform .18s ease, opacity .18s ease; transform-box: fill-box; transform-origin: center; }
+.hbi-quad-hit:hover circle { opacity: 1; transform: scale(1.12); }
+
+.hbi-range-pick {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+  border-radius: 8px; background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+  font-family: var(--f-ui); font-size: .75rem; color: var(--muted);
+}
+.hbi-range-pick select {
+  background: transparent; border: none; color: var(--navy-deep);
+  font-family: var(--f-ui); font-size: .75rem; font-weight: 600;
+  cursor: pointer; padding: 3px 2px; outline: none;
+}
+.hbi-range-pick select option { background: var(--ux-surface-1); color: var(--navy-deep); }
+
+.hbi-cal-year { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1080px) { .hbi-cal-year { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 720px) { .hbi-cal-year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+@media (max-width: 480px) { .hbi-cal-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.hbi-cal-mo {
+  padding: 9px; border-radius: 10px;
+  background: var(--ux-surface-2); border: 1px solid var(--ux-border);
+  display: grid; gap: 5px; align-content: start; min-width: 0;
+}
+.hbi-cal-mo-head { font-family: var(--f-ui); font-size: .73rem; font-weight: 700; color: var(--navy-deep); }
+.hbi-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.hbi-day-pad { aspect-ratio: 1; }
+.hbi-day {
+  width: 100%; aspect-ratio: 1; padding: 0; border-radius: 4px;
+  border: 1px solid transparent; cursor: pointer; display: block;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.hbi-day:hover { transform: scale(1.22); z-index: 2; box-shadow: 0 2px 6px rgba(15, 23, 42, .24); }
+.hbi-day.lvl-1 { background: color-mix(in srgb, var(--ux-accent) 15%, var(--ux-surface-3)); }
+.hbi-day.lvl-2 { background: color-mix(in srgb, var(--ux-accent) 38%, var(--ux-surface-3)); }
+.hbi-day.lvl-3 { background: color-mix(in srgb, var(--ux-accent) 68%, var(--ux-surface-2)); }
+.hbi-day.lvl-4 { background: var(--ux-accent); }
+.hbi-day.is-best {
+  background: var(--ux-amber);
+  box-shadow: 0 0 0 1.5px var(--ux-surface-2), 0 0 0 3px var(--ux-amber);
+}
+.hbi-day.active { outline: 2px solid var(--navy-deep); outline-offset: 1px; transform: scale(1.18); z-index: 3; }
+.hbi-cal-legend {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-family: var(--f-ui); font-size: .73rem; color: var(--muted);
+}
+.hbi-cal-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.hbi-cal-legend i.hbi-day { width: 11px; height: 11px; aspect-ratio: auto; cursor: default; transform: none !important; box-shadow: none; flex: none; }
+.hbi-cal-legend i.hbi-day.is-best { box-shadow: 0 0 0 1px var(--ux-amber); }
+
+.hbi-sql-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hbi-sql-bar select {
+  flex: 1 1 210px; min-width: 0; max-width: 100%;
+  padding: 7px 10px; border-radius: 8px;
+  border: 1px solid var(--ux-border-strong); background: var(--ux-surface-2);
+  color: var(--navy-deep); font-family: var(--f-ui); font-size: .78rem; font-weight: 500;
+}
+.hbi-sql-bar select option { background: var(--ux-surface-1); color: var(--navy-deep); }
+
+.hbi-preset-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.hbi-goal-box {
+  padding: 11px 13px; border-radius: 10px;
+  background: var(--ux-accent-dim);
+  border: 1px solid color-mix(in srgb, var(--ux-accent) 32%, transparent);
+  display: grid; gap: 7px;
+}
+.hbi-goal-box .v7-slider-top { color: var(--ux-accent-ink); font-weight: 600; }
+.hbi-goal-box input[type="range"] { width: 100%; accent-color: var(--ux-accent); }
+
+@media (max-width: 600px) {
+  .hbi-toolbar { padding: 10px 12px; gap: 8px; }
+  .hbi-pill { padding: 5px 9px; font-size: .74rem; }
+  .hbi-kpi { padding: 12px 13px; }
+  .hbi-kpi-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .hbi-kpi-val { font-size: 1.24rem; }
+  .hbi-spark { width: 64px; height: 18px; }
+  .hbi-callout { font-size: .76rem; }
+  .hbi-cal-mo { padding: 8px; }
+  .hbi-cal-grid { gap: 2px; }
+  .hbi-sql-bar .btn { width: 100%; justify-content: center; }
+}

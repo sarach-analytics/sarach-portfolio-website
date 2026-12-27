@@ -2,20 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <base href="/sarach-portfolio-website/">
-  <script>try{var t=JSON.parse(localStorage.getItem("nb-theme"));}catch(e){t=null}document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));</script>
+  <script>
+    (function(){
+      try{
+        var p=new URLSearchParams(location.search);
+        var t=p.get('theme')||JSON.parse(localStorage.getItem('nb-theme')||'null');
+        document.documentElement.setAttribute('data-theme',t==='light'||t==='dark'?t:'light');
+        var l=p.get('lang')||JSON.parse(localStorage.getItem('nb-lang')||'null');
+        if(l==='th'){document.documentElement.classList.add('th');document.documentElement.lang='th';}
+      }catch(e){}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found: Sarach Sriklab</title>
   <meta name="title-en" content="Page not found: Sarach Sriklab">
   <meta name="title-th" content="ไม่พบหน้านี้: สารัช ศรีกลับ">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%23F0B93E' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E">
-  <script>try{if(localStorage.getItem('nb-lang')==='"th"'){document.documentElement.classList.add('th');document.documentElement.lang='th'}}catch(e){}</script>
+  <meta name="theme-color" content="#5B4AE4">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon-nb.png">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <style>html .th{display:none}html.th .th{display:inline}html.th .en{display:none}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/nb/nb.css">
+  <link rel="stylesheet" href="assets/nb/ux100.css">
 </head>
 <body>
 <div id="nb-header"></div>
@@ -23,11 +35,11 @@
 <main id="main">
 <section class="page-head">
   <div class="wrap">
-    <h1><span class="en">This page is off the map.</span><span class="th">หน้านี้หลุดออกนอกแผนที่</span></h1>
-    <p class="lead"><span class="en">The link may be old, or the page has moved. Everything on the site starts from the homepage.</span><span class="th">ลิงก์อาจเก่าแล้ว หรือหน้านี้ย้ายไปที่อื่น ทุกอย่างบนเว็บเริ่มจากหน้าแรก</span></p>
+    <h1><span class="en">This page is off the map.</span><span class="th">ไม่พบหน้าที่คุณต้องการ</span></h1>
+    <p class="lead"><span class="en">The link may be old, or the page has moved. Everything on the site starts from the homepage.</span><span class="th">ลิงก์อาจเก่าแล้ว หรือหน้านี้ย้ายไปที่อื่น คุณสามารถกลับไปเริ่มต้นจากหน้าแรกหรือดูผลงานทั้งหมดได้เลยครับ</span></p>
     <div class="btn-row">
-      <a class="btn" href="./"><span class="en">Go to the homepage</span><span class="th">ไปหน้าแรก</span></a>
-      <a class="btn ghost" href="projects.html"><span class="en">See the work</span><span class="th">ดูผลงาน</span></a>
+      <a class="btn" href="./"><span class="en">Go to the homepage</span><span class="th">กลับหน้าแรก</span></a>
+      <a class="btn ghost" href="projects.html"><span class="en">See the work</span><span class="th">ดูผลงานทั้งหมด</span></a>
     </div>
   </div>
 </section>

@@ -19,9 +19,10 @@
   <meta property="og:image:alt" content="Sarach Sriklab, analytics engineer: I build the data models a whole company reports from. Work at Juzmatch, Minor Hotels, Predictive and DHL Supply Chain.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://sarach-analytics.github.io/sarach-portfolio-website/blog-stock-data-pipeline.html">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%23F0B93E' points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon-nb.png">
+  <meta name="theme-color" content="#5B4AE4">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <script>try{if(localStorage.getItem('nb-lang')==='"th"'){document.documentElement.classList.add('th');document.documentElement.lang='th'}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -437,5 +438,39 @@ timeout /t 20</code></pre>
 
 <div id="nb-footer"></div>
 <script src="assets/nb/nb.js"></script>
+<script>
+(function(){
+  var body = document.querySelector('.article-body') || document.querySelector('main');
+  if(!body) return;
+  // 1. Build sticky TOC pill bar from all numbered <h2> headings
+  var h2s = Array.from(body.querySelectorAll('h2')).filter(function(h){ return /^\d+\./.test(h.textContent.trim()); });
+  if(h2s.length){
+    var bar = document.createElement('nav');
+    bar.className = 'ux-toc-bar';
+    bar.setAttribute('aria-label', 'Article sections');
+    h2s.forEach(function(h, idx){
+      if(!h.id) h.id = 'sec-' + (idx + 1);
+      h.style.scrollMarginTop = '126px';
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.innerHTML = h.innerHTML;
+      bar.appendChild(a);
+    });
+    h2s[0].parentNode.insertBefore(bar, h2s[0]);
+  }
+  // 2. Fold long code blocks (>8 lines) into clean collapsible <details>
+  Array.from(body.querySelectorAll('pre')).forEach(function(pre){
+    var lines = (pre.textContent || '').split('\n').length;
+    if(lines <= 8) return;
+    var det = document.createElement('details');
+    det.className = 'ux-code-fold';
+    var sum = document.createElement('summary');
+    sum.innerHTML = '<span><span class="en">Show code (' + lines + ' lines)</span><span class="th">เปิดดูโค้ด (' + lines + ' บรรทัด)</span></span><span>+</span>';
+    pre.parentNode.insertBefore(det, pre);
+    det.appendChild(sum);
+    det.appendChild(pre);
+  });
+})();
+</script>
 </body>
 </html>
