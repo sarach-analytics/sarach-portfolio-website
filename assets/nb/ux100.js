@@ -139,13 +139,12 @@
   /* ---------- 4. Recruiter 30-Second Brief Drawer ---------- */
   var ROLE_FITS = {
     enterprise: {
-      titleEn: '(Senior) Data Analyst · Enterprise & Energy / Oil & Gas',
-      titleTh: '(Senior) Data Analyst · องค์กรใหญ่และพลังงาน (Oil & Gas)',
+      titleEn: '(Senior) Data Analyst · Enterprise',
+      titleTh: '(Senior) Data Analyst · องค์กรใหญ่',
       points: [
         ['Google BigQuery & GCP (2+ yrs): Built Dataform ETL pipelines, Medallion Architecture (Bronze/Silver/Gold), and SCD Type 2 data marts at Minor Hotels.', 'Google BigQuery & GCP (2+ ปี): สร้าง Dataform ETL, Medallion Architecture และ SCD Type 2 data marts ที่ Minor Hotels'],
         ['Relational Databases & SQL: Advanced PostgreSQL, AWS Redshift, Presto SQL; tuned enterprise queries to cut dashboard load times by 30%.', 'Relational Databases & SQL: เชี่ยวชาญ PostgreSQL, Redshift, Presto SQL ปรับจูนคิวรีให้แดชบอร์ดเร็วขึ้น 30%'],
-        ['Power BI & Governance Leadership: Led Power BI Centralization across 530+ hotels (DAX, Power Query, Star Schema, naming standards, catalog).', 'Power BI & Data Governance: นำโปรเจกต์ Power BI Centralization ครอบคลุม 530+ โรงแรม พร้อมมาตรฐานกลาง'],
-        ['Upstream Oil & Gas Domain Readiness: Built the interactive Equinor Volve Field Well Production Data Mart (BOPD, Water Cut %, GOR, Uptime %).', 'ความพร้อมสาย Oil & Gas: สร้างแล็บ Equinor Volve Field Data Mart โชว์ KPI หลุมผลิตจริง (BOPD, Water Cut %, GOR, Uptime %)']
+        ['Power BI & Governance Leadership: Led Power BI Centralization across 530+ hotels (DAX, Power Query, Star Schema, naming standards, catalog).', 'Power BI & Data Governance: นำโปรเจกต์ Power BI Centralization ครอบคลุม 530+ โรงแรม พร้อมมาตรฐานกลาง']
       ]
     },
     ae: {
@@ -192,7 +191,7 @@
         '<div>' +
           '<p class="small muted" style="margin-bottom:8px"><span class="en">Select role lens to verify fit:</span><span class="th">เลือกตำแหน่งเพื่อดูความตรงโจทย์:</span></p>' +
           '<div class="ux-role-tabs" role="tablist">' +
-            '<button type="button" class="ux-role-tab" data-role="enterprise" aria-selected="true"><span class="en">Senior DA · Enterprise/O&amp;G</span><span class="th">Senior DA · องค์กร/พลังงาน</span></button>' +
+            '<button type="button" class="ux-role-tab" data-role="enterprise" aria-selected="true"><span class="en">Senior DA · Enterprise</span><span class="th">Senior DA · องค์กรใหญ่</span></button>' +
             '<button type="button" class="ux-role-tab" data-role="ae" aria-selected="false">Analytics Engineer</button>' +
             '<button type="button" class="ux-role-tab" data-role="bi" aria-selected="false">Power BI Specialist</button>' +
           '</div>' +

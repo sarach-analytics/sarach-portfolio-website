@@ -103,13 +103,13 @@
         '5 years end-to-end analytics across Hospitality (530+ hotels), Proptech, Retail, and Logistics.',
         '2+ years production Google BigQuery / GCP + SQL / PostgreSQL / Redshift & Star Schema data marts.',
         'Proven data accuracy impact: GA4 80% → 100% (Predictive) and operational data 60% → 90% (DHL).',
-        'Includes live Upstream Oil & Gas Volve Field showcase (BigQuery DDL, SCD2 ERD, Decline Curve).'
+        'Personal project — Volve Oil & Gas Lab. I used simulated well data to explore production decline and water cut.'
       ],
       th: [
         'ประสบการณ์สาย Data ครบวงจร 5 ปี ในธุรกิจโรงแรม 530+ แห่ง อสังหาฯ ค้าปลีก และโลจิสติกส์',
         'เชี่ยวชาญ Google BigQuery / GCP (2+ ปี), SQL, Redshift และออกแบบ Star Schema Data Mart',
         'ผลงานยกระดับคุณภาพข้อมูลจริง: GA4 80% → 100% (Predictive) และข้อมูลดิบ 60% → 90% (DHL)',
-        'มีแล็บ Volve Oil & Gas อินเทอร์แอกทีฟ (BigQuery DDL, Star Schema SCD2, Decline Curve)'
+        'โปรเจกต์ส่วนตัว Volve Oil & Gas Lab ผมใช้ข้อมูลจำลองเพื่อวิเคราะห์แนวโน้มการผลิตและสัดส่วนน้ำในแต่ละหลุม'
       ]
     },
     ae: {
